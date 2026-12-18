@@ -16,11 +16,21 @@ Fișierul `.github/workflows/data.yml` pornește în fiecare noapte `scripts/bui
 Prima dată: în depozit, tab-ul Actions, „Lecturi zilnice", „Run workflow".
 Dacă catholica.ro își schimbă formatul paginilor, scriptul trebuie reparat.
 
-## 3. Programul Liturghiilor, editabil de mai mulți oameni
-1. Importă `liturghii-sheet.csv` într-un Google Sheet nou (Fișier, Import). Fiecare slujbă e un rând; parohia se repetă pe rândurile ei.
-2. Dă acces de editare celor care actualizează programul (Share).
-3. Fișier, Partajare, Publicare pe web: alege foaia, formatul „Valori separate prin virgulă (.csv)", Publică. Copiază linkul.
-4. Pune linkul în `config.js`, la `sheetLiturgii: "..."`. Orice schimbare din Sheet apare în aplicație în câteva minute. Dacă Sheet-ul nu răspunde, aplicația folosește `data/liturghii.json`.
+## 3. Un singur Google Sheet pentru Liturghii, Anunțuri și Program
+Creează UN Google Sheet cu trei foi (taburi) și importă în fiecare fișierul de mai jos (Fișier, Import, „Inserează foaie nouă"):
+
+| Foaia | Fișier de importat | Ce conține |
+|---|---|---|
+| Liturghii | `liturghii-sheet.csv` | un rând pe slujbă; parohia se repetă pe rândurile ei |
+| Anunturi | `anunturi-sheet.csv` | coloane: `data`, `text`, `important`, `fixat`, `autor`. `important` = da apare pe Acasă; `fixat` = da apare primul; `data` ca 2026-12-18 sau 18.12.2026 |
+| Program | `program-sheet.csv` | o singură coloană `text`: nota de deasupra programului de pe Acasă (gol = nu apare) |
+
+Apoi, pentru FIECARE foaie: Fișier, Partajare, Publicare pe web, alegi foaia, formatul „Valori separate prin virgulă (.csv)", Publică. Copiezi linkul în `config.js`:
+- `sheetLiturgii: "link-ul foii Liturghii"`
+- `sheetAnunturi: "link-ul foii Anunturi"`
+- `sheetProgram: "link-ul foii Program"`
+
+Dă acces de editare (Share) celor care actualizează. Orice schimbare apare în aplicație în câteva minute. Dacă Sheet-ul nu răspunde sau nu e internet, aplicația folosește ultima variantă primită, apoi fișierele din `data/`. Un Sheet gol la Anunțuri sau Program înseamnă „nimic de afișat".
 
 ### Semnalarea schimbărilor de către oricine
 Creează un formular Google (forms.google.com) cu câmpurile: parohia, ce s-a schimbat, sursa. Răspunsurile ajung într-un Sheet doar pentru tine. Pune linkul formularului în `config.js`, la `schimbareUrl`; în Liturghii apare butonul „Semnalează o schimbare". Cineva de încredere verifică și trece schimbarea în Sheet-ul principal.

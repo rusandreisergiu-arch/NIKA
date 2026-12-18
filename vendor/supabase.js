@@ -36,15 +36,39 @@
     });
     return out;
   }
+  // Foaia „Anunturi": un rand pe anunt. Coloane: data, text, important, fixat, autor   (data = 2026-12-18 sau 18.12.2026; important/fixat = da)
+  function dataIso(s, i) {
+    s = String(s || "").trim(); var m;
+    if ((m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))) return new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], 8)).toISOString();
+    if ((m = s.match(/^(\d{1,2})[.\/](\d{1,2})[.\/](\d{4})/))) return new Date(Date.UTC(+m[3], +m[2] - 1, +m[1], 8)).toISOString();
+    return new Date(Date.UTC(2026, 0, 1, 0, 0, 0) - i * 1000).toISOString();
+  }
+  function anunturiFromSheet(rows) {
+    var yes = function (v) { return /^(da|true|1|x)$/i.test(String(v || "").trim()); };
+    return rows.filter(function (r) { return r.text; }).map(function (r, i) {
+      return { id: "a" + i, author: null, autor_nume: r.autor || "", text: r.text, pinned: yes(r.fixat), important: yes(r.important), created_at: dataIso(r.data, i) };
+    });
+  }
+  // Foaia „Program": o singura celula „text" (nota de deasupra programului de pe Acasa)
+  function programFromSheet(rows) {
+    var t = rows.map(function (r) { return r.text; }).filter(Boolean).join("\n");
+    return [{ id: 1, text: t, updated_at: new Date().toISOString(), updated_by: null }];
+  }
+  var SHEETS = {
+    liturgii: { key: "sheetLiturgii", parse: liturgiiFromSheet, empty: false },
+    anunturi: { key: "sheetAnunturi", parse: anunturiFromSheet, empty: true },
+    program_liturgic: { key: "sheetProgram", parse: programFromSheet, empty: true }
+  };
   function load(table) {
     if (cache[table]) return cache[table];
-    var sheet = table === "liturgii" ? CFG().sheetLiturgii : "";
+    var def = SHEETS[table], sheet = def ? CFG()[def.key] : "";
     var local = fetch("data/" + table + ".json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; });
-    var LS = "nika-sheet-liturgii";
+    var LS = "nika-sheet-" + table;
+    // Un Sheet gol e raspuns valid pentru anunturi si program (ai sters tot); pentru liturghii inseamna eroare.
     cache[table] = !sheet ? local : fetch(sheet, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw 0; return r.text(); })
-      .then(function (t) { var rows = liturgiiFromSheet(csv(t)); if (!rows.length) throw 0; try { localStorage.setItem(LS, t); } catch (e) { } return rows; })
+      .then(function (t) { if (/^\s*<(!doctype|html)/i.test(t)) throw 0; var rows = def.parse(csv(t)); if (!rows.length && !def.empty) throw 0; try { localStorage.setItem(LS, t); } catch (e) { } return rows; })
       .catch(function () {   // fara internet sau Sheet indisponibil: ultima versiune primita din Sheet, apoi cea din aplicatie
-        try { var t = localStorage.getItem(LS); if (t) { var rows = liturgiiFromSheet(csv(t)); if (rows.length) return rows; } } catch (e) { }
+        try { var t = localStorage.getItem(LS); if (t) { var rows = def.parse(csv(t)); if (rows.length || def.empty) return rows; } } catch (e) { }
         return local; });
     return cache[table];
   }

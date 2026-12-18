@@ -1,8 +1,8 @@
-/* NIKA service worker. BUILD 475 (versiune fara server)
+/* NIKA service worker. BUILD 476 (versiune fara server)
    - se activeaza imediat (skipWaiting + claim), ca aplicatiile vechi sa primeasca actualizarea singure;
    - tine pe telefon tot ce a deschis aplicatia (fisiere si date), ca sa mearga si fara internet;
    - cand exista internet, ia mereu varianta noua (data/*.json si pagina se reimprospateaza la fiecare deschidere). */
-const CACHE = "nika-475";
+const CACHE = "nika-476";
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", e => e.waitUntil((async () => {
   for (const k of await caches.keys()) if (k !== CACHE) await caches.delete(k);

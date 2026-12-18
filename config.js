@@ -6,6 +6,9 @@ window.IMPREUNA_CONFIG = {
   // Harta 3D Google (orasul care se roteste la pornire + bisericile). Pune aici cheia Google Maps (Maps JavaScript API activat), restrictionata la domeniul site-ului. Goala = fara harta 3D.
   // Versiune fara server: datele sunt in /data. Daca vrei ca orarul sa fie editat de altii, pune aici linkul CSV publicat din Google Sheet (foaia „Liturghii”); gol = se foloseste data/liturghii.json
   sheetLiturgii: "",
+  // Anunturi si nota de pe Acasa, tot din Google Sheet (foile „Anunturi” si „Program”, publicate ca CSV, la fel ca la Liturghii). Gol = se folosesc data/anunturi.json si data/program_liturgic.json
+  sheetAnunturi: "",
+  sheetProgram: "",
   // Link pentru „Semnaleaza o schimbare de program” (de obicei un formular Google); gol = butonul nu apare
   schimbareUrl: "",
   // Contact pe WhatsApp (lasa gol ce nu ai): canal = anunturi, grup = discutii si rugaciuni, numar = probleme cu aplicatia (cu prefix de tara, fara +, ex. 40712345678)

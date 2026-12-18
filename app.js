@@ -79,6 +79,7 @@ const dayKey = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2,
 const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
 const isToday = d => dayKey(d) === dayKey(new Date());
 const approved = () => S.me && S.me.status === "approved";
+const READONLY = () => (window.IMPREUNA_CONFIG || {}).url === "local";   // versiunea fara server: continutul vine din Google Sheet / data/, fara conturi
 const guest = () => !S.uid;      // vizitator fără cont: vede doar Liturghiile, lecturile și sfinții zilei
 const isAdmin = () => approved() && S.me.role === "admin";
 const canEditResurse = () => approved() && (S.me.role === "admin" || S.me.role === "resource_admin");
@@ -1413,7 +1414,7 @@ function ritRow() {
   return `<div class="rit-row"><span class="muted small">Ritul:</span><div class="seg small-seg" role="group" aria-label="Ritul">${["gc", "rc"].map(r => `<button data-act="rit" data-k="${r}" aria-pressed="${S.rit === r}">${RITES[r]}</button>`).join("")}</div></div>`;
 }
 function guestCommunity() {
-  return waCard() + infoFolder() + `<section class="card">${ritRow()}${langPicker()}</section>
+  return (READONLY() ? `<h3 style="margin:0 0 8px">Anunțuri</h3>` + anunturiTab() : "") + waCard() + infoFolder() + `<section class="card">${ritRow()}${langPicker()}</section>
     <section class="card"><details class="legal"><summary>Politica de confidențialitate</summary>${PRIVACY}</details></section>`;
 }
 // Programul liturgic pe scurt: mereu primul pe Acasă. Îl editează doar administratorul.
@@ -1862,7 +1863,7 @@ function importanteHome() {
   const renderAn = (a, isBroadcast, first) => `<article class="card imp${isBroadcast ? " broadcast" : ""}">
     ${isBroadcast ? `<div class="broadcast-label">📢 Mesaj pentru toți</div>` : ""}
     <p class="text" translate="no">${rich(a.text)}</p>
-    <div class="meta">${S.profiles[a.author] ? esc(nameOf(a.author)) + " · " : ""}${esc(rel(a.created_at))}</div>
+    <div class="meta">${a.autor_nume ? esc(a.autor_nume) + " · " : S.profiles[a.author] ? esc(nameOf(a.author)) + " · " : ""}${esc(rel(a.created_at))}</div>
     <div class="acts"><button class="btn ghost small" data-act="an-share" data-id="${esc(a.id)}">Distribuie linkul</button></div>
     ${(isAdmin() || a.author === S.uid) ? `<div class="acts"><span class="grow"></span>${isAdmin() ? `<button class="btn ghost small" data-act="an-imp" data-id="${esc(a.id)}">Mută la anunțuri simple</button>` : ""}<button class="btn ghost small" data-act="an-del" data-id="${esc(a.id)}">Șterge</button></div>` : ""}
     ${S.confirm === "a:" + a.id ? `<div class="confirm">Ștergi definitiv anunțul?<span class="grow"></span><button class="btn danger small" data-act="an-del-yes" data-id="${esc(a.id)}">Da, șterge</button><button class="btn small" data-act="cancel">Nu</button></div>` : ""}
@@ -3903,7 +3904,7 @@ function accountView() {
 /* ---------------- Anunțuri (publică oricine, admin șterge și fixează) ---------------- */
 function anunCard(a) {
   const canDel = a.author === S.uid || isAdmin();
-  let h = `<article id="an-${esc(a.id)}" class="card post ${a.pinned ? "pinned" : ""}"><div class="who">${avatar(a.author)}<div><div class="nm">${esc(nameOf(a.author))}</div><div class="meta">${esc(rel(a.created_at))}</div></div><span class="spacer"></span>${a.pinned ? `<span class="chip event">Fixat</span>` : ""}</div>
+  let h = `<article id="an-${esc(a.id)}" class="card post ${a.pinned ? "pinned" : ""}"><div class="who">${avatar(a.author)}<div><div class="nm">${esc(a.autor_nume || nameOf(a.author))}</div><div class="meta">${esc(rel(a.created_at))}</div></div><span class="spacer"></span>${a.pinned ? `<span class="chip event">Fixat</span>` : ""}</div>
     <p class="text" translate="no">${rich(a.text)}</p>
     <div class="acts"><button class="btn ghost" data-act="an-share" data-id="${esc(a.id)}">Distribuie linkul</button></div>
     ${(canDel || isAdmin()) ? `<div class="acts"><span class="grow"></span>${isAdmin() ? `<button class="btn ghost" data-act="an-pin" data-id="${esc(a.id)}">${a.pinned ? "Nu mai fixa" : "Fixează sus"}</button>` : ""}${canDel ? `<button class="btn ghost" data-act="an-del" data-id="${esc(a.id)}">Șterge</button>` : ""}</div>` : ""}`;
@@ -3911,8 +3912,8 @@ function anunCard(a) {
   return h + `</article>`;
 }
 function anunturiTab() {
-  if (!approved()) return membersOnly("Anunțurile");
-  let h = S.anunOpen
+  if (!approved() && !READONLY()) return membersOnly("Anunțurile");
+  let h = READONLY() ? "" : S.anunOpen
     ? `<section class="card stack" aria-label="Anunț nou">${canImportant() ? `<div class="seg" role="group" aria-label="Tipul anunțului"><button data-act="an-type" data-k="simple" aria-pressed="${S.anunType==="simple"||!S.anunType}">Anunț simplu</button><button data-act="an-type" data-k="important" aria-pressed="${S.anunType==="important"}">Important</button>${isAdmin() ? `<button data-act="an-type" data-k="broadcast" aria-pressed="${S.anunType==="broadcast"}">📢 Mesaj pentru toți</button>` : ""}</div>${S.anunType==="important" ? `<p class="muted small" style="margin:0">Apare pe pagina principală, după program.</p>` : S.anunType==="broadcast" ? `<p class="muted small" style="margin:0">Apare ca banner vizibil tuturor, deasupra celorlalte anunțuri.</p>` : ""}` : ""}<textarea id="an-text" data-keep maxlength="2000" placeholder="Scrie anunțul…"></textarea>${S.anunErr ? `<div class="err">${esc(S.anunErr)}</div>` : ""}<div class="row"><span class="grow"></span><button class="btn ghost" data-act="an-cancel">Renunț</button><button class="btn primary" data-act="an-publish" ${S.busy ? "disabled" : ""}>${S.busy ? "Se publică…" : "Publică"}</button></div></section>`
     : `<button class="card compose-open" data-act="an-open">${avatar(S.uid, false)}<span>Scrie un anunț pentru toți…</span></button>`;
   if (S.anunJust && (S.anunturi || []).some(x => x.id === S.anunJust)) h = `<section class="card stack" role="status" aria-label="Anunț publicat"><b>Anunțul a fost publicat.</b><p class="muted small" style="margin:0">Îl poți trimite și altora: linkul se deschide direct în NIKA, la anunț.</p><div class="row"><button class="btn primary" data-act="an-share" data-id="${esc(S.anunJust)}">Distribuie linkul</button><button class="btn ghost" data-act="an-just-close">Închide</button></div></section>` + h;
@@ -3920,7 +3921,7 @@ function anunturiTab() {
   if (S.anunMissing) return h + `<div class="note">${isAdmin() ? "Anunțurile nu merg încă: rulează o dată fișierul <b>supabase/program-anunturi.sql</b> în Supabase." : "Anunțurile vor fi disponibile în curând."}</div>`;
   if (!S.anunLoaded) return h + `<div class="note">Se încarcă anunțurile…</div>`;
   const simple = S.anunturi.filter(a => !a.important);
-  if (!simple.length) return h + `<div class="card empty"><h2>Niciun anunț încă</h2><p class="muted">Orice membru poate publica aici o veste pentru toată comunitatea.</p></div>`;
+  if (!simple.length) return h + `<div class="card empty"><h2>Niciun anunț încă</h2><p class="muted">${READONLY() ? "Anunțurile noi vor apărea aici." : "Orice membru poate publica aici o veste pentru toată comunitatea."}</p></div>`;
   return h + simple.map(anunCard).join("");
 }
 async function loadAnunturi() {
