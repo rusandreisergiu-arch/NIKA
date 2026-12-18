@@ -1,0 +1,48 @@
+/* Rețeaua NIKA (UCN). Folosește variabilele de temă ale aplicației (clar și întunecat). */
+body.ucn-on { overflow: hidden; }
+.ucn-root { position: fixed; inset: 0; z-index: 19; display: flex; flex-direction: column; background: var(--bg); color: var(--ink); font-family: var(--body); }
+.ucn-root[hidden] { display: none; }
+.ucn-top { display: flex; align-items: center; gap: 10px; padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 10px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.ucn-ttl { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.2; }
+.ucn-ttl b { font-family: var(--display); font-size: 19px; }
+.ucn-st { font-size: 12px; color: var(--muted); }
+.ucn-x, .ucn-new { border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); border-radius: 10px; min-height: 40px; padding: 0 12px; font: inherit; cursor: pointer; }
+.ucn-x { width: 40px; padding: 0; font-size: 16px; }
+.ucn-new { font-weight: 600; }
+.ucn-chans { display: flex; gap: 8px; overflow-x: auto; padding: 10px 12px; background: var(--surface); border-bottom: 1px solid var(--line); scrollbar-width: none; }
+.ucn-chans::-webkit-scrollbar { display: none; }
+.ucn-chan { flex: 0 0 auto; max-width: 70vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); border-radius: 999px; min-height: 38px; padding: 0 14px; font: inherit; cursor: pointer; }
+.ucn-chan.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+.ucn-msgs { flex: 1; min-height: 0; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px; overscroll-behavior: contain; }
+.ucn-m { align-self: flex-start; max-width: 86%; background: var(--surface); border: 1px solid var(--line); border-radius: 14px 14px 14px 4px; padding: 8px 12px; overflow-wrap: anywhere; box-shadow: var(--shadow); }
+.ucn-m.mine { align-self: flex-end; background: var(--accent); border-color: var(--accent); color: var(--accent-ink); border-radius: 14px 14px 4px 14px; }
+.ucn-m small { display: block; font-size: 12px; font-weight: 600; opacity: .75; margin-bottom: 2px; }
+.ucn-b { white-space: pre-wrap; line-height: 1.35; }
+.ucn-t { display: block; text-align: right; font-size: 11px; opacity: .65; margin-top: 3px; }
+.ucn-m.pend { opacity: .7; }
+.ucn-m.fail { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+.ucn-empty { color: var(--muted); text-align: center; padding: 28px 12px; margin: auto; }
+.ucn-form { display: flex; gap: 8px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px)); background: var(--surface); border-top: 1px solid var(--line); }
+.ucn-form input { flex: 1; min-width: 0; min-height: 46px; padding: 0 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--ink); font: inherit; font-size: 16px; }
+.ucn-form button { min-height: 46px; padding: 0 18px; border: 0; border-radius: 12px; background: var(--accent); color: var(--accent-ink); font: inherit; font-weight: 600; cursor: pointer; }
+.ucn-form input:disabled, .ucn-form button:disabled { opacity: .5; }
+.ucn-sheet { position: absolute; inset: 0; background: rgba(0, 0, 0, .45); display: flex; align-items: flex-end; justify-content: center; }
+.ucn-sheet[hidden] { display: none; }
+.ucn-card { width: 100%; max-width: 520px; max-height: 88%; overflow-y: auto; background: var(--surface); border-radius: 18px 18px 0 0; padding: 16px 16px calc(16px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; gap: 10px; }
+.ucn-card h3 { margin: 0; font-family: var(--display); font-size: 20px; }
+.ucn-card label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: var(--muted); }
+.ucn-card label input[type="text"], .ucn-card label input[type="search"] { min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); font: inherit; font-size: 16px; }
+.ucn-people { max-height: 34vh; overflow-y: auto; border: 1px solid var(--line); border-radius: 10px; }
+.ucn-p { flex-direction: row !important; align-items: center; gap: 10px !important; padding: 10px 12px; color: var(--ink) !important; font-size: 16px !important; border-bottom: 1px solid var(--line); }
+.ucn-p:last-child { border-bottom: 0; }
+.ucn-p input { width: 20px; height: 20px; }
+.ucn-err { margin: 0; min-height: 1em; color: var(--danger); font-size: 14px; }
+.ucn-btns { display: flex; gap: 10px; justify-content: flex-end; }
+.ucn-btns button { min-height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); font: inherit; cursor: pointer; }
+.ucn-btns button.pri { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+.ucn-btns button:disabled { opacity: .5; }
+@media (prefers-reduced-motion: no-preference) { .ucn-root:not([hidden]) { animation: ucn-in .18s ease-out; } }
+@keyframes ucn-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.ucn-off { display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: var(--gold-soft); border-bottom: 1px solid var(--line); font-size: 13px; line-height: 1.3; }
+.ucn-offt { flex: 1; min-width: 0; }
+.ucn-off button { flex: 0 0 auto; min-height: 36px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--gold); background: var(--surface); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }

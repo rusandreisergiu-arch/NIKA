@@ -1,0 +1,1095 @@
+/* ---------- fonts (locale, merg si fara internet) ---------- */
+@font-face{font-family:"Alegreya";font-weight:500;font-display:swap;src:url(fonts/alegreya-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Alegreya";font-weight:500;font-display:swap;src:url(fonts/alegreya-latin-ext-500-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Alegreya";font-weight:700;font-display:swap;src:url(fonts/alegreya-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Alegreya";font-weight:700;font-display:swap;src:url(fonts/alegreya-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Source Sans 3";font-weight:400;font-display:swap;src:url(fonts/source-sans-3-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Source Sans 3";font-weight:400;font-display:swap;src:url(fonts/source-sans-3-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Source Sans 3";font-weight:600;font-display:swap;src:url(fonts/source-sans-3-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Source Sans 3";font-weight:600;font-display:swap;src:url(fonts/source-sans-3-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Source Sans 3";font-weight:700;font-display:swap;src:url(fonts/source-sans-3-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Source Sans 3";font-weight:700;font-display:swap;src:url(fonts/source-sans-3-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+/* ---------- culori ---------- */
+:root{
+  color-scheme:light;
+  --bg:#EDF0F4; --surface:#FFFFFF; --surface-2:#F5F7FA; --ink:#18212E; --muted:#5A6576;
+  --line:#D6DDE6; --accent:#B8860B; --accent-ink:#FFFFFF; --accent-soft:#E3ECF8;
+  --gold:#9A6F17; --gold-soft:#F6EDD8; --danger:#A3302A; --danger-soft:#F8E4E2;
+  --shadow:0 1px 2px rgba(20,35,60,.06),0 4px 14px rgba(20,35,60,.05);
+  --display:"Alegreya",Georgia,"Times New Roman",serif;
+  --body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --nav-h:62px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    color-scheme:dark;
+    --bg:#0F141B; --surface:#161D27; --surface-2:#1C2531; --ink:#E4E9F0; --muted:#98A4B5;
+    --line:#2A3544; --accent:#86AEE6; --accent-ink:#0F141B; --accent-soft:#1E2E45;
+    --gold:#DDB666; --gold-soft:#2E2718; --danger:#F08C84; --danger-soft:#3A1F1E;
+    --shadow:0 1px 2px rgba(0,0,0,.3);
+  }
+}
+
+/* ---------- baza ---------- */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body)}
+body{min-height:100vh;overscroll-behavior-y:contain}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+img{max-width:100%}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h1,h2{font-family:var(--display);text-wrap:balance}
+h2{font-weight:700;font-size:21px;line-height:1.2;margin:0 0 6px}
+h3{font:600 13px/1.2 var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:8px 0 0}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+
+/* ---------- cadru aplicatie ---------- */
+.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 10px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.top h1{font-size:24px;line-height:1.1;margin:0}
+.top h1 span{color:var(--accent)}
+.top .today{color:var(--muted);font-size:13px;text-align:right}
+main{max-width:640px;margin:0 auto;padding:14px 16px calc(var(--nav-h) + env(safe-area-inset-bottom,0px) + 24px);display:flex;flex-direction:column;gap:14px}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--surface);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:4px 4px calc(env(safe-area-inset-bottom,0px) + 4px)}
+.nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;padding:6px 2px;font-size:11.5px;font-weight:600;color:var(--muted);position:relative;min-height:var(--nav-h);justify-content:center}
+.nav svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav button[aria-current="true"]{color:var(--accent)}
+.nav .badge{position:absolute;top:4px;left:calc(50% + 6px);background:var(--danger);color:#fff;border-radius:999px;font-size:11px;min-width:18px;height:18px;line-height:18px;padding:0 5px}
+
+/* ---------- componente ---------- */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:16px}
+.note{background:var(--surface-2);border:1px dashed var(--line);border-radius:12px;padding:14px 16px;color:var(--muted);font-size:15px}
+.note b{color:var(--ink)}
+.stack{display:flex;flex-direction:column;gap:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row > .grow,.grow{flex:1 1 auto}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--muted);font-weight:600}
+input[type=text],input[type=email],input[type=password],input[type=datetime-local],textarea{width:100%;border:1px solid var(--line);background:var(--surface-2);border-radius:10px;padding:11px 12px;color:var(--ink);font-weight:400;font-size:16px}
+textarea{resize:vertical;min-height:90px}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 14px;font-weight:600;min-height:42px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:disabled{opacity:.55;cursor:default}
+.btn.block{width:100%}
+.btn.ghost{border-color:transparent;background:none;color:var(--muted);padding:6px 8px;min-height:36px}
+.btn.danger{color:var(--danger);border-color:var(--danger)}
+.btn.small{min-height:34px;padding:5px 10px;font-size:14px}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}
+.chip-btn{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 14px;font-weight:600;font-size:14px;color:var(--muted);white-space:nowrap}
+.chip-btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{flex:1;border:0;background:var(--surface);padding:9px 6px;font-size:14px;font-weight:600;color:var(--muted)}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent)}
+.err{color:var(--danger);font-size:14px}
+.ok{color:var(--accent);font-size:14px}
+.toast{position:fixed;left:16px;right:16px;bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px) + 14px);z-index:20;background:var(--ink);color:var(--bg);border-radius:10px;padding:12px 14px;font-size:15px;text-align:center;max-width:520px;margin:0 auto}
+
+/* ---------- autentificare ---------- */
+.auth{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 24px) 16px calc(env(safe-area-inset-bottom,0px) + 24px);max-width:440px;margin:0 auto;gap:18px}
+.auth .brand{text-align:center}
+.auth .brand h1{font-size:40px;margin:0}
+.auth .brand h1 span{color:var(--accent)}
+.auth .brand p{margin:4px 0 0;color:var(--muted)}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--muted)}
+.check input{margin-top:3px;width:18px;height:18px;flex:none}
+details.legal{font-size:14px;color:var(--muted)}
+details.legal summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.linkbtn{border:0;background:none;color:var(--accent);font-weight:600;padding:4px 0}
+
+/* ---------- postari ---------- */
+.compose-open{display:flex;align-items:center;gap:10px;width:100%;text-align:left;color:var(--muted);font-size:16px}
+.photo-prev{position:relative;display:inline-block}
+.photo-prev img{max-height:160px;border-radius:8px;display:block}
+.photo-prev button{position:absolute;top:6px;right:6px;background:var(--surface);border:1px solid var(--line);border-radius:999px;width:30px;height:30px;line-height:1}
+.post{display:flex;flex-direction:column;gap:12px}
+.post.prayer{border-left:4px solid var(--gold)}
+.who{display:flex;gap:10px;align-items:center}
+.av{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:700;color:#fff;font-size:15px}
+.who .nm{font-weight:700;line-height:1.2}
+.who .meta{font-size:13px;color:var(--muted)}
+.who .spacer{flex:1}
+.chip{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;border-radius:999px}
+.chip.prayer{background:var(--gold-soft);color:var(--gold)}
+.chip.event{background:var(--accent-soft);color:var(--accent)}
+.text{white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+.pimg{border-radius:10px;max-height:520px;width:100%;object-fit:cover;background:var(--surface-2);min-height:120px}
+.ev{display:flex;gap:14px;align-items:center;background:var(--surface-2);border-radius:10px;padding:10px 12px}
+.ev .cal{width:54px;flex:none;text-align:center;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
+.ev .cal .m{background:var(--accent);color:var(--accent-ink);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:2px 0}
+.ev .cal .d{font:700 24px/1.3 var(--display)}
+.ev .info{font-size:14px}
+.ev .info b{font-size:15px}
+.ev.past{opacity:.6}
+.acts{display:flex;gap:6px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:8px}
+.react{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;color:var(--muted);min-height:36px}
+.react[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.post.prayer .react[aria-pressed="true"]{background:var(--gold-soft);border-color:var(--gold);color:var(--gold)}
+.acts .btn.ghost{font-size:14px;padding:6px;min-height:36px}
+.count{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.confirm{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--danger-soft);border-radius:10px;padding:8px 10px;font-size:14px}
+.reportbox{display:flex;gap:6px;flex-wrap:wrap;align-items:center;background:var(--surface-2);border-radius:10px;padding:8px 10px;font-size:14px}
+.comments{display:flex;flex-direction:column;gap:10px;background:var(--surface-2);border-radius:10px;padding:12px}
+.cm{display:flex;gap:8px;align-items:flex-start}
+.cm .av{width:28px;height:28px;font-size:12px}
+.cm .body{flex:1;min-width:0}
+.cm .body .nm{font-weight:700;font-size:14px}
+.cm .body .t{font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
+.cm .body .meta{font-size:12px;color:var(--muted)}
+.cform{display:flex;gap:8px}
+.cform input{flex:1;min-width:0}
+.empty{text-align:center;padding:28px 16px}
+.empty h2{font-size:24px}
+
+/* ---------- calendar ---------- */
+.daynav{display:flex;align-items:center;gap:10px}
+.daynav > .btn{width:46px;height:46px;padding:0;font-size:24px;line-height:1}
+.dn-mid{flex:1;text-align:center;min-width:0}
+.dn-date{font:700 19px/1.25 var(--display)}
+.dn-today{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h2.feast{font-size:20px;line-height:1.3;color:var(--accent)}
+.feast-sm{font:700 16px/1.35 var(--display);color:var(--accent)}
+.lects{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.lect{background:var(--surface-2);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.lect .lab{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lect .ref{display:flex;flex-direction:column}
+.lect .full{font:700 21px/1.25 var(--display)}
+.lect .abbr{font-size:13px;color:var(--muted)}
+.lect-passage{font-size:15px;line-height:1.6;color:var(--text);font-style:italic;margin:4px 0 2px}
+.lect-versiune{font-size:12px;color:var(--muted);margin-top:2px!important}
+.src{margin:0;font-size:13px;color:var(--muted)}
+.saints{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.saints li{font:500 20px/1.3 var(--display);padding-left:18px;position:relative}
+.saints li::before{content:"✠";position:absolute;left:0;top:2px;font-size:13px;color:var(--gold)}
+.saints li.latin{font-size:17px;color:var(--muted)}
+.saints li.latin::before{color:var(--muted)}
+.tag{font:600 11px/1 var(--body);letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:3px 7px;vertical-align:middle;color:var(--muted);white-space:nowrap}
+.nextdays{padding:4px 0;display:flex;flex-direction:column}
+.nd{display:grid;grid-template-columns:88px 1fr;gap:12px;text-align:left;border:0;background:none;padding:11px 16px;border-bottom:1px solid var(--line)}
+.nd:last-child{border-bottom:0}
+.nd-d{font-size:14px;font-weight:700;color:var(--muted)}
+.nd-s{font-size:15px}
+.today-strip{display:flex;flex-direction:column;gap:2px;padding:12px 16px}
+.ts-lab{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.ts-row{display:grid;grid-template-columns:78px 1fr;gap:10px;text-align:left;border:0;background:none;padding:7px 0;font-size:15px}
+.ts-k{font-weight:700;color:var(--muted);font-size:14px}
+.tl{display:flex;flex-direction:column}
+.tl-row{display:grid;grid-template-columns:64px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.tl-row:first-child{border-top:0}
+.tl-t{font:700 18px/1.3 var(--display);font-variant-numeric:tabular-nums;color:var(--accent)}
+.p-num{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.prog{width:100%;border-collapse:collapse;font-size:15px}
+.prog th,.prog td{text-align:left;padding:7px 8px;border-top:1px solid var(--line);vertical-align:top}
+.prog tr:first-child th,.prog tr:first-child td{border-top:0}
+.prog th{font-weight:600;width:34%}
+.prog td.t{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap;width:64px}
+.prog tr.now{background:var(--accent-soft)}
+.pill{font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px}
+.pill.okp{background:var(--accent-soft);color:var(--accent)}
+.pill.warn{background:var(--gold-soft);color:var(--gold)}
+
+/* ---------- comunitate ---------- */
+.members{display:flex;flex-direction:column}
+.member{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+.member:first-child{border-top:0}
+.member .nm{font-weight:700}
+.member .par{font-size:14px;color:var(--accent)}
+.member .bio{font-size:14px;color:var(--muted);overflow-wrap:anywhere}
+.rules{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.rep{display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:10px}
+.menu{display:flex;flex-direction:column}
+.menu button{display:flex;justify-content:space-between;align-items:center;border:0;background:none;padding:14px 0;border-top:1px solid var(--line);font-size:16px;text-align:left}
+.menu button:first-child{border-top:0}
+.menu button.danger{color:var(--danger)}
+a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+a.linkbtn{display:inline-block;text-decoration:none;margin-top:2px}
+
+/* ---------- mesaje ---------- */
+.top .ttl{display:flex;flex-direction:column;gap:2px;min-width:0}
+.top .today{text-align:left}
+.top{align-items:center}
+.iconbtn{position:relative;flex:none;width:44px;height:44px;border:1px solid var(--line);background:var(--surface);border-radius:12px;display:grid;place-items:center;color:var(--ink);padding:0}
+.iconbtn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.iconbtn[aria-current="true"]{color:var(--accent);border-color:var(--accent)}
+.iconbtn .badge,.nav .badge{position:absolute;background:var(--danger);color:#fff;border-radius:999px;font-size:11px;font-weight:700;min-width:18px;height:18px;line-height:18px;padding:0 5px;text-align:center}
+.iconbtn .badge{top:-6px;right:-6px}
+.convo{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:0;background:none;padding:12px 0;border-top:1px solid var(--line)}
+.convo:first-child{border-top:0}
+.cv-body{flex:1;min-width:0;display:flex;flex-direction:column}
+.cv-top{display:flex;justify-content:space-between;gap:8px}
+.cv-time{font-size:13px;color:var(--muted);white-space:nowrap}
+.cv-last{font-size:14px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.convo.unread .cv-last{color:var(--ink);font-weight:600}
+.cv-dot{background:var(--accent);color:var(--accent-ink);border-radius:999px;font-size:12px;font-weight:700;min-width:22px;height:22px;line-height:22px;text-align:center;padding:0 6px}
+.thread-top{gap:10px;justify-content:flex-start}
+.thread-top .av{width:36px;height:36px;font-size:14px}
+.th-name{font:700 19px/1.2 var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.thread-menu{margin:10px 16px 0;max-width:608px}
+main.thread{gap:6px;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 88px)}
+.daysep{align-self:center;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:10px 0 4px}
+.bub-row{display:flex}
+.bub-row.me{justify-content:flex-end}
+.bub{max-width:82%;border:0;text-align:left;border-radius:18px;padding:8px 12px 6px;display:flex;flex-direction:column;gap:2px;font-size:16px;line-height:1.4}
+.bub-row.them .bub{background:var(--surface);border:1px solid var(--line);border-bottom-left-radius:6px;color:var(--ink)}
+.bub-row.me .bub{background:var(--accent);color:var(--accent-ink);border-bottom-right-radius:6px}
+.bub{cursor:pointer;font-family:inherit}
+.bub .bt{white-space:pre-wrap;overflow-wrap:anywhere}
+.bub a.tlink{color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.bub .mimg{display:block;width:min(260px,64vw);max-height:340px;object-fit:cover;border-radius:12px;margin:2px 0 4px;cursor:zoom-in;background:rgba(127,127,127,.18)}
+.bub .mimg.ph{height:160px;cursor:default}
+.dm-bar{flex-wrap:wrap;align-items:center}
+.dm-bar .dm-attach{flex:0 0 auto;width:42px;height:42px}
+.dm-bar .dm-attach svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.dm-prev{position:relative;flex:0 0 100%;display:flex}
+.dm-prev img{height:84px;max-width:60%;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.dm-prev-x{position:absolute;top:-6px;left:-6px;width:26px;height:26px;border-radius:50%;border:0;background:#333;color:#fff;font-size:17px;line-height:1;cursor:pointer}
+main.thread.has-prev{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 184px)}
+.lightbox img.lb-photo{width:auto;max-width:96vw;max-height:86vh;aspect-ratio:auto;object-fit:contain;border-radius:10px}
+.bub .bm{font-size:11.5px;opacity:.75;align-self:flex-end}
+.dm-bar{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--surface);border-top:1px solid var(--line);display:flex;gap:8px;padding:10px 12px calc(env(safe-area-inset-bottom,0px) + 10px)}
+.dm-bar input{flex:1;min-width:0;border-radius:999px}
+.dm-bar .btn{border-radius:999px}
+
+/* nume pe doua randuri la intrare */
+.auth .brand h1{font-size:56px;line-height:1;letter-spacing:.04em}
+.top h1{font-size:24px}
+
+/* lecturi si vieti */
+.lect .rlinks{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.life{background:#fff;color:#111;padding:0;margin:0 -16px;border-radius:0;border:none;box-shadow:none;width:calc(100% + 32px);display:block}
+.life p{margin:0 0 8px;font-size:16px;line-height:1.6;color:#111}
+.life-src{font-size:13px;color:#666;padding:8px 18px 20px}
+.life-src a{color:#B8860B}
+@media(prefers-color-scheme:dark){.life{background:#fff!important;color:#111!important}}
+
+/* joc */
+.game-card{display:flex;align-items:center;gap:14px;border-left:4px solid var(--gold)}
+.game-card .gc-body{flex:1;min-width:0}
+.game-card h2{margin:2px 0 4px}
+.gc-lab{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.game-frame{display:block;width:100%;border:0;background:var(--surface);height:calc(100vh - 70px - env(safe-area-inset-top,0px));height:calc(100dvh - 70px - env(safe-area-inset-top,0px))}
+
+.game-frame.game-immersive,.game-immersive{position:fixed;inset:0;z-index:150;width:100%;height:100vh;height:100dvh;border:0}
+
+/* ---- Jocuri: butoane 3D compacte ---- */
+.tcards.games{gap:22px}
+.g3d{--g1:#E6C25A;--g2:#B8860B;--g3:#7A5A08;position:relative;width:100%;display:flex;align-items:center;gap:12px;padding:12px 14px;border:0;border-radius:22px;font:inherit;text-align:left;color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  background:linear-gradient(165deg,var(--g1),var(--g2));
+  box-shadow:0 8px 0 var(--g3),0 14px 18px rgba(0,0,0,.28),inset 0 2px 0 rgba(255,255,255,.4),inset 0 -3px 6px rgba(0,0,0,.12);
+  transition:transform .09s,box-shadow .09s}
+.g3d:active{transform:translateY(6px);box-shadow:0 2px 0 var(--g3),0 4px 8px rgba(0,0,0,.28),inset 0 2px 0 rgba(255,255,255,.3)}
+.g3d::after{content:"";position:absolute;left:14px;right:14px;top:5px;height:36%;border-radius:18px 18px 40px 40px;background:linear-gradient(rgba(255,255,255,.28),rgba(255,255,255,0));pointer-events:none}
+.g-quiz{--g1:#E6C25A;--g2:#B8860B;--g3:#7A5A08}
+.g-lumina{--g1:#E6C25A;--g2:#B8860B;--g3:#7A5A08}
+.g-lumea{--g1:#E6C25A;--g2:#B8860B;--g3:#7A5A08}
+.g-sfant{--g1:#E6C25A;--g2:#B8860B;--g3:#7A5A08}
+.g-calea{--g1:#E6C25A;--g2:#B8860B;--g3:#7A5A08}
+.g-art{flex:none;width:62px;height:62px;border-radius:16px;background:rgba(0,0,0,.18);box-shadow:inset 0 2px 5px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;padding:6px}
+.g-art svg{width:100%;height:100%;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
+.g-main{flex:1;min-width:0;display:block}
+.g-name{display:block;font-weight:800;font-size:18px;line-height:1.2;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.g-tag{display:block;margin-top:3px;font-size:14px;line-height:1.3;opacity:.95}
+.g-play{flex:none;padding:9px 14px;border-radius:14px;background:#fff;color:var(--g2);font-weight:800;font-size:15px;box-shadow:0 4px 0 rgba(0,0,0,.28)}
+.g-wrap{position:relative}
+.g-share{position:absolute;top:-14px;right:16px;z-index:2;height:34px;padding:0 12px 0 10px!important;gap:6px;font:inherit;font-weight:800;font-size:13px;border:0;border-radius:17px;background:#fff;color:#333;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 0 rgba(0,0,0,.3),0 4px 10px rgba(0,0,0,.25);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.g-share svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.g-share:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.3)}
+@media(max-width:350px){.g-art{width:50px;height:50px}.g-play{padding:8px 10px}}
+
+/* biserica pe harta */
+a.place-link{display:block;color:inherit;text-decoration:none;border-radius:8px}
+a.place-link:active{background:var(--accent-soft)}
+a.place-link .pin{width:18px;height:18px;vertical-align:-2px;stroke:var(--accent);fill:none;stroke-width:1.8}
+.place-hint{display:inline-block;margin-top:4px;font-size:14px;font-weight:600;color:var(--accent)}
+a.tl-row.place-link{display:grid;border-radius:0}
+
+/* instalare si invitatii */
+.install-card{display:flex;align-items:center;gap:14px;border-left:4px solid var(--accent)}
+.install-card h2{font-size:19px;margin:0 0 4px}
+.qr{align-self:center;width:220px;max-width:100%;background:#fff;padding:10px;border-radius:12px;border:1px solid var(--line)}
+.qr svg{display:block;width:100%;height:auto}
+.invite-url{text-align:center;font-size:14px;color:var(--muted);word-break:break-all;user-select:all}
+
+/* editare zile, vieti si biserici (administrator) */
+.life-edit{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--surface-2)}
+.loc-edit{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--surface-2)}
+.admin-hint{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--muted);padding:12px 16px}
+.danger-text{color:var(--danger)}
+
+/* linkuri si previzualizari */
+a.tlink{color:var(--accent);text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
+.lp{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface-2);color:var(--ink);text-decoration:none}
+a.lp:active{opacity:.85}
+.lp-img{display:block;width:100%;max-height:220px;object-fit:cover;background:var(--line)}
+.lp-body{display:flex;flex-direction:column;gap:2px;padding:10px 12px}
+.lp-site{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.lp-title{font-weight:700;font-size:16px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lp-desc{font-size:14px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lp-wrap{position:relative}
+.lp-x{position:absolute;top:6px;right:6px;width:32px;height:32px;border-radius:999px;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:20px;line-height:1;cursor:pointer}
+.lp-loading .lp{opacity:.6}
+.acts .share-btn{width:36px;height:36px;border:0;background:transparent;color:var(--muted)}
+.acts .share-btn svg{width:20px;height:20px}
+.acts .share-btn:has(span){width:auto;display:inline-flex;align-items:center;gap:6px;padding:0 8px;font:inherit;font-size:14px;font-weight:600}
+.who .del-top{font-size:14px;padding:6px 4px;min-height:36px;margin:-6px -4px -6px 0;color:var(--danger)}
+
+/* cereri anonime */
+.av.anon{background:var(--surface-2);border:1px solid var(--line);color:var(--muted)}
+.av.anon svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round}
+.anon-note{font-size:12px;color:var(--gold);margin-top:2px}
+.anon-opt{background:var(--gold-soft);border-radius:10px;padding:10px 12px;color:var(--ink)}
+.vis-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:4px 0}
+
+/* card Biblia */
+.bible-card{border-left-color:var(--accent)}
+.bible-card .gc-lab{color:var(--accent)}
+
+/* textul de la baza paginii */
+.blessing{text-align:center;color:var(--muted);padding:28px 16px 8px;margin-top:8px}
+.blessing p{margin:0;font-family:var(--display);font-style:italic;font-size:13.5px;line-height:1.45;letter-spacing:.01em}
+.blessing .bl-cross{display:block;color:var(--gold);font-size:15px;margin-bottom:6px;opacity:.85}
+.blessing .bl-dio{font-family:var(--body);font-style:normal;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;margin-top:6px;opacity:.85}
+
+/* ritul */
+.rite-btn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:left;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);padding:14px 16px;font:inherit;cursor:pointer}
+.rite-btn b{font-family:var(--display);font-size:20px}
+.rite-btn span{font-size:14px;color:var(--muted)}
+.rite-btn:hover,.rite-btn:focus-visible{border-color:var(--accent);background:var(--accent-soft)}
+.rit-h{margin:18px 4px 2px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.rit-row{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.small-seg button{font-size:14px;padding:6px 10px}
+
+/* text de prezentare (si pentru motoarele de cautare) */
+.seo-about{max-width:440px;margin:0 auto 16px;text-align:center;color:var(--muted);font-size:14px;line-height:1.5}
+
+/* antet acasa: NIKA + Biblia, Resurse, Catehism, Mesaje pe aceeasi linie */
+.top-home{flex-wrap:nowrap;align-items:center;row-gap:0}
+.top-home .ttl{flex:0 0 auto;align-self:center}
+.top-actions{display:flex;gap:4px;align-items:center;align-self:center;margin-left:auto}
+.hbtn{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;padding:2px 3px;font:inherit;color:var(--muted);text-decoration:none;cursor:pointer}
+.hbtn .cap{font-size:10px;font-weight:600;line-height:1}
+.hbtn .iconbtn{pointer-events:none;width:36px;height:36px;border-radius:10px}
+.hbtn .iconbtn svg{width:18px;height:18px}
+.hbtn:active .iconbtn{transform:scale(.96)}
+
+/* Liturghii care urmeaza */
+.tl-row.rec{background:var(--accent-soft);border-radius:10px;padding:10px;margin:0 -10px 6px;border-top:0}
+.tl-row.rec + .tl-row{border-top:0}
+.rec-lab{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}
+.late{color:var(--muted);font-style:italic}
+
+/* poza de profil */
+.av{position:relative;overflow:hidden}
+.av.has-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.av.zoomable{cursor:zoom-in}
+.av-edit{display:flex;align-items:center;gap:14px}
+.av-edit .av{width:72px;height:72px;font-size:26px}
+.lightbox{position:fixed;inset:0;z-index:5000;background:rgba(0,0,0,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;cursor:zoom-out}
+.lightbox img{width:min(86vw,420px);aspect-ratio:1;object-fit:cover;border-radius:18px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.lb-cap{color:#fff;font:700 18px/1.3 var(--display)}
+.lb-x{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);right:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:20px;cursor:pointer}
+
+
+/* ---------- căutare de biserici și Liturghii ---------- */
+.search-card .chips{margin-top:2px}
+.hashtag{flex:none;border:0;background:var(--accent-soft);color:var(--accent);font:600 13px/1 var(--body);border-radius:999px;padding:8px 11px;white-space:nowrap;cursor:pointer}
+.hashtag.on{background:var(--accent);color:var(--accent-ink)}
+.tagrow{display:flex;flex-wrap:wrap;gap:6px}
+.slots{font-size:15px}
+.slot{display:inline-block;font-weight:700;background:var(--accent-soft);color:var(--accent);border-radius:8px;padding:2px 8px;margin:2px 2px 0 0}
+details.prog-d summary{cursor:pointer;font-weight:600;color:var(--accent);padding:4px 0}
+details.prog-d[open] summary{margin-bottom:6px}
+.world-item .row{flex-wrap:wrap}
+.osm-credit a{color:var(--accent)}
+.pass-wrap{position:relative;display:flex;align-items:center}
+.pass-wrap input{flex:1;padding-right:44px}
+.pass-eye{position:absolute;right:8px;background:none;border:none;cursor:pointer;padding:6px;color:var(--muted);line-height:1;display:flex;align-items:center;justify-content:center;border-radius:6px}
+.pass-eye:hover{color:var(--ink);background:var(--surface-3,rgba(0,0,0,.06))}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:4px}
+.stat-card{background:var(--surface-2);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.stat-val{font-size:24px;font-weight:700;color:var(--ink);line-height:1}
+.stat-lbl{font-size:12px;color:var(--muted);font-weight:500}
+
+/* ---------- formatare viețile sfinților: text simplu, un singur stil; doar titlul e mare ---------- */
+.life-body { font-size: 16px; line-height: 1.8; font-family: Georgia,"Times New Roman",serif; font-weight: 400; font-style: normal; color: #111; background:#fff; padding: 20px 18px 16px; }
+.life-body .ldoc-title { font: 700 24px/1.3 Georgia,"Times New Roman",serif; letter-spacing: 0; text-transform: none; text-align: center; color: #111; margin: 0 0 14px; }
+.life-body .ltxt { margin: 0 0 10px; text-align: justify; font-weight: 400; font-style: normal; text-transform: none; letter-spacing: 0; color: #111; }
+
+/* v48: program liturgic pe Acasă, Din comunitate, Anunțuri */
+.prog-text{white-space:pre-line;line-height:1.6;overflow-wrap:anywhere}
+.prog textarea{width:100%}
+.qlinks{display:flex;gap:8px;flex-wrap:wrap}
+.qlinks .btn{flex:1 1 0;min-width:0;padding-left:8px;padding-right:8px;font-size:14px}
+.cfc{cursor:pointer;display:flex;flex-direction:column;gap:6px;text-align:left}
+.cfc .text{margin:0;overflow-wrap:anywhere}
+.pill-n{display:inline-block;background:var(--danger);color:#fff;border-radius:999px;font-size:11px;font-weight:700;min-width:18px;height:18px;line-height:18px;padding:0 5px;text-align:center;vertical-align:middle}
+.card.pinned{border-color:var(--accent)}
+main > .seg{margin-bottom:12px}
+.prog{position:relative}
+.prog-pen{position:absolute;top:8px;right:8px}
+.prog-text.pad-r{padding-right:44px}
+.tl-day{padding:10px 0 2px;text-transform:uppercase;letter-spacing:.05em;font-weight:700;font-size:12px}
+.tl-day:first-child{padding-top:0}
+.prog .tl{margin-top:2px}
+.card.imp{border-left:4px solid var(--accent)}
+.card.imp .text{margin:0;overflow-wrap:anywhere}
+.card.imp.broadcast{border-left:4px solid #B8860B;background:color-mix(in srgb,#B8860B 8%,var(--card))}
+.broadcast-label{font-size:12px;font-weight:600;color:#B8860B;letter-spacing:.04em;margin-bottom:6px}
+.welcome{border-left:4px solid var(--accent)}
+.welcome-list{margin:0;padding-left:20px;display:grid;gap:4px}
+.welcome h3{font-size:15px}
+.welcome-list li{line-height:1.4}
+
+/* ---------- tema cu rama aurie subtire: alba (mod luminos) sau neagra (mod intunecat), dupa setarea telefonului (v76) ---------- */
+:root{
+  color-scheme:light;
+  --bg:#FFFFFF; --surface:#FFFFFF; --surface-2:#F6F3EA; --ink:#111111; --muted:#5E5848;
+  --frame:#9A7A2E; --line:#E3D9BF;
+  --accent:#8A6514; --accent-ink:#FFFFFF; --accent-soft:#F6EDD8;
+  --gold:#8A6514; --gold-soft:#F6EDD8; --danger:#A3302A; --danger-soft:#F8E4E2;
+  --shadow:none;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    color-scheme:dark;
+    --bg:#000000; --surface:#080808; --surface-2:#101010; --ink:#FFFFFF; --muted:#B3AEA3;
+    --frame:#B8923F; --line:#4A3B17;
+    --accent:#D9B45B; --accent-ink:#000000; --accent-soft:#241C0A;
+    --gold:#E0BC6A; --gold-soft:#241C0A; --danger:#F08C84; --danger-soft:#3A1F1E;
+    --shadow:none;
+  }
+}
+.card,.btn,.iconbtn,.seg,.chip-btn,.note,.ev .cal,.photo-prev button,.bub-row.them .bub,
+input[type=text],input[type=email],input[type=password],input[type=datetime-local],textarea{border-color:var(--frame)}
+.note{border-style:dashed}
+.top{border-bottom-color:var(--frame)}
+.nav,.dm-bar{border-top-color:var(--frame)}
+.seg button+button{border-left-color:var(--frame)}
+.btn.primary,.chip-btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.seg button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent)}
+.iconbtn[aria-current="true"]{color:var(--accent);border-color:var(--accent)}
+.post.prayer{border-left:4px solid var(--gold)}
+:focus-visible{outline-color:var(--accent)}
+
+.tl-scroll{max-height:min(62vh,520px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-right:6px}
+.tl-church{font-size:13px;font-weight:400}
+
+.sec-h{margin:18px 0 8px}
+.nav button{font-size:11px}
+
+/* postarea deschisă dintr-un link distribuit (v69) */
+.post.flash{animation:postflash 1.6s ease-in-out 2}
+@keyframes postflash{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 0 4px var(--gold)}}
+.tl-go{display:inline-block;margin-top:2px;font-size:13px;font-weight:600;color:var(--accent)}
+
+/* fereastra „Instalează aplicația” (v75) */
+.install-bar{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 10px) 12px 10px 16px;background:var(--accent-soft);border-bottom:1px solid var(--line)}
+.install-bar .ib-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;font-size:14px}
+.install-bar .ib-d{color:var(--muted);font-size:13px;line-height:1.35}
+.install-bar .btn{flex-shrink:0;white-space:nowrap}
+.install-bar .ib-x{flex-shrink:0;border:0;background:none;color:var(--muted);font-size:26px;line-height:1;padding:4px 8px;cursor:pointer}
+
+/* legaturile din textul de prezentare au culoarea temei (v76) */
+.seo-about a{color:var(--accent)}
+
+.slujbe{margin:0 -16px;width:calc(100% + 32px);background:#fff}
+.slujbe-h{margin:0;padding:16px 18px 0;font:700 13px/1.2 var(--font-ui,inherit);letter-spacing:.08em;text-transform:uppercase;color:#B8860B}
+.slujbe .life{margin:0;width:100%}
+.slujbe-empty{margin:0;padding:10px 18px 14px;color:#555;font-size:15px}
+.slujbe-nota{margin:0;padding:10px 18px 12px;font-size:14px;color:#555;line-height:1.5;border-bottom:1px solid #f0e8e8}
+.slujbe-h{padding-bottom:6px;border-bottom:1px solid #eee;margin:0 18px;padding-left:0;padding-right:0}
+.slujbe{margin:12px -16px 0}
+
+/* editarea sfinților: textul apare mare, pe pagină albă, ca la citire (v85) */
+/* pagina albă se întinde pe toată lățimea ecranului, din margine în margine (v86) */
+.life-edit label.f:has(textarea.page-edit){width:100vw;max-width:100vw;margin-left:calc(50% - 50vw);margin-right:0;color:var(--muted);text-indent:max(16px,calc(50vw - 320px + 16px))}
+.life-edit label.f:has(textarea.page-edit) textarea{text-indent:0}
+textarea.page-edit{background:#fff!important;color:#111!important;caret-color:#B8860B;font-family:Georgia,"Times New Roman",serif;font-size:19px;line-height:1.8;font-weight:400;padding:20px max(18px,calc(50vw - 320px + 18px)) 16px;border-radius:0;border-left:0;border-right:0;width:100%;box-sizing:border-box;min-height:60vh;field-sizing:content;resize:none}
+textarea.page-edit:focus{outline:none;box-shadow:inset 0 0 0 2px var(--accent)}
+
+/* Sugestii (v87) */
+.post.suggestion{border-left:4px solid var(--accent)}
+.chip.suggestion{background:var(--accent-soft);color:var(--accent)}
+
+/* ---- Reeluri video (Cloudflare Stream) ---- */
+.reel-section{}
+.reel-header{display:flex;align-items:center;gap:8px}
+.reel-header h3{margin:0;flex:1}
+.reel-wrap{position:relative;width:100%;background:#000;border-radius:10px;overflow:hidden}
+.reel-wrap iframe{display:block;width:100%;aspect-ratio:9/16;border:0}
+.reel-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px}
+.reel-pausa{text-align:center;padding:32px 16px}
+.reel-pausa .reel-icon{font-size:2.5em;margin-bottom:8px}
+/* modal reel-add (refoloses clasa .modal deja existentă în stiluri) */
+.modal-back{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:100;display:flex;align-items:center;justify-content:center;padding:20px}
+.modal{max-width:420px;width:100%;max-height:90vh;overflow-y:auto}
+
+
+/* ---- Video în posturi (v95) ---- */
+.post-video{margin:8px 0}
+.video-thumb{width:100%;min-height:120px;background:#111;border-radius:10px;border:0;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;overflow:hidden}
+.vt-icon{font-size:48px;color:#fff;opacity:.85;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.video-prev{position:relative;margin:8px 0}
+.video-prev video{display:block;width:100%;border-radius:8px}
+.video-prev button{position:absolute;top:6px;right:6px;background:rgba(0,0,0,.6);color:#fff;border:0;border-radius:50%;width:28px;height:28px;font-size:18px;line-height:1;cursor:pointer}
+/* Fullscreen player video */
+.video-fullscreen{position:fixed;inset:0;z-index:200;background:#000;display:flex;flex-direction:column}
+.vfs-inner{display:flex;flex-direction:column;width:100%;height:100%}
+.vfs-back{background:none;border:0;color:#fff;font-size:18px;padding:max(env(safe-area-inset-top,0px),12px) 16px 12px;text-align:left;cursor:pointer;flex-shrink:0}
+.vfs-inner iframe{flex:1;min-height:0}
+
+/* ---- Reels fullscreen (vertical, Instagram-style) ---- */
+.reel-fs-wrap{position:relative;width:100%;height:calc(100vw * 16 / 9);max-height:calc(100vh - var(--nav-h) - 110px);background:#000;border-radius:12px;overflow:hidden;touch-action:pan-x}
+.reel-fs-track{display:flex;flex-direction:column;width:100%;height:100%;transition:transform .3s cubic-bezier(.4,0,.2,1)}
+.reel-fs-slide{flex:0 0 100%;position:relative;width:100%;height:100%}
+.reel-fs-slide iframe{display:block;width:100%;height:100%;border:0}
+.reel-fs-title{position:absolute;bottom:36px;left:0;right:0;padding:8px 14px;background:linear-gradient(transparent,rgba(0,0,0,.7));color:#fff;font-size:14px;font-weight:600;pointer-events:none}
+.reel-fs-dots{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:5px;z-index:2}
+.reel-fs-dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.45);cursor:pointer;transition:background .2s,transform .2s}
+.reel-fs-dot.on{background:#fff;transform:scale(1.4)}
+.reel-fs-add{position:absolute;top:10px;right:10px;z-index:3;background:rgba(0,0,0,.55)!important;color:#fff!important;border:1px solid rgba(255,255,255,.3)!important}
+.reel-fs-del{position:absolute;top:10px;left:10px;z-index:3;background:rgba(0,0,0,.55)!important;color:#fff!important;border:1px solid rgba(255,255,255,.3)!important}
+/* video in posts - full width */
+.post-video{margin:0 -16px}
+.video-thumb{width:100%;min-height:180px;background:#111;border:0;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;overflow:hidden;aspect-ratio:16/9}
+.post-card .card-body .post-video + *{margin-top:10px}
+
+/* ---- Preview video pe home (primul post cu video, full-width) ---- */
+.home-reel-wrap{width:calc(100% + 32px);margin:8px -16px 0;background:#000;display:flex;flex-direction:column}
+.home-reel-thumb{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#000;cursor:pointer}
+.home-reel-thumb video.home-reel-iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.home-reel-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:40px;color:#fff;background:rgba(0,0,0,.22)}
+.home-reel-author{display:flex;align-items:flex-start;gap:10px;padding:10px 16px 4px;background:var(--surface)}
+.home-reel-author .nm{font-weight:600;font-size:15px}
+.home-reel-desc{font-size:14px;color:var(--muted);margin-top:2px;white-space:pre-wrap;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+/* Overlay fullscreen video home — swipe vertical */
+.home-video-overlay{position:fixed;inset:0;z-index:400;background:#000;overflow:hidden}
+.home-video-close{position:absolute;top:max(env(safe-area-inset-top,0px),14px);left:16px;z-index:10;background:rgba(0,0,0,.55);border:0;color:#fff;font-size:20px;width:38px;height:38px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.home-video-fs-wrap{position:absolute;inset:0;overflow:hidden}
+.home-video-fs-track{display:flex;flex-direction:column;height:100%;transition:transform .3s cubic-bezier(.4,0,.2,1)}
+.home-video-fs-slide{flex:0 0 100%;height:100%;position:relative;display:flex;align-items:center;justify-content:center}
+.home-video-fs-vid{width:100%;height:100%;object-fit:contain;background:#000}
+.home-video-fs-info{position:absolute;bottom:env(safe-area-inset-bottom,0px);left:0;right:0;padding:16px;display:flex;align-items:flex-start;gap:10px;background:linear-gradient(transparent,rgba(0,0,0,.7))}
+.home-video-dots{position:absolute;right:12px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px;z-index:5}
+.home-video-dot{width:4px;height:24px;border-radius:2px;background:rgba(255,255,255,.35);cursor:pointer;transition:background .2s}
+.home-video-dot.on{background:#fff;height:32px}
+
+/* ---- Overlay reeluri fullscreen (Instagram Reels) ---- */
+.rol-overlay{position:fixed;inset:0;z-index:300;background:#000;display:flex;flex-direction:column;touch-action:pan-x}
+.rol-close{position:absolute;top:max(env(safe-area-inset-top,0px),14px);left:16px;z-index:10;background:rgba(0,0,0,.5);border:0;color:#fff;font-size:20px;width:36px;height:36px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1}
+.rol-track{display:flex;flex-direction:column;width:100%;height:100%;transition:transform .3s cubic-bezier(.4,0,.2,1)}
+.rol-slide{flex:0 0 100%;display:flex;flex-direction:column;height:100%}
+.rol-video{flex:1;min-height:0;position:relative;background:#000}
+.rol-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.rol-video .rol-placeholder{position:absolute;inset:0;background:#111}
+.rol-info{background:#000;color:#fff;padding:14px 16px max(env(safe-area-inset-bottom,0px),70px);overflow-y:auto;max-height:30vh;flex-shrink:0}
+.rol-title{font-size:16px;font-weight:600;margin-bottom:4px}
+.rol-count{font-size:12px;opacity:.55}
+.rol-dots{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:5px;z-index:5}
+.rol-dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.4);cursor:pointer;transition:background .2s,transform .2s}
+.rol-dot.on{background:#fff;transform:scale(1.4)}
+
+/* Programul de pe Azi: se văd ~5 slujbe, restul se derulează */
+.prog .tl-scroll{max-height:340px}
+#hn7-list{scroll-snap-type:y proximity}#hn7-list .tl-row{scroll-snap-align:start}
+.life-share{padding:0 18px 22px}.life-share .btn{display:inline-flex;align-items:center;gap:8px;color:#B8860B;border:1px solid #B8860B;background:transparent}
+
+/* Biserici in apropiere: buton mare cu logo NIKA (in loc de crucea rosie) */
+.near-big{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;border:1.5px solid var(--accent);border-radius:14px;background:transparent;color:var(--fg);cursor:pointer;text-align:left;font:inherit}
+.near-big:active{transform:scale(.99)}
+.near-big:disabled{opacity:.7;cursor:default}
+.near-big img{width:64px;height:64px;border-radius:14px;flex:none}
+.near-big-t{display:flex;flex-direction:column;gap:4px;min-width:0}
+.near-big-brand{font-family:"Alegreya",Georgia,serif;font-weight:700;font-size:30px;line-height:1;letter-spacing:.06em;color:var(--accent)}
+.near-big-txt{font-size:17px;line-height:1.35;font-weight:600;color:var(--fg)}
+
+/* Punct de locatie (in loc de cruciulita) + "apasa ca sa vezi locatia" */
+.pin{width:18px;height:18px;vertical-align:-3px;stroke:var(--accent);fill:none}
+.pin-wrap{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;vertical-align:middle;margin-left:2px}
+.pin-hint{font-family:"Source Sans 3",system-ui,sans-serif;font-size:12.5px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--accent)}
+
+/* ---- Ecranul „Azi” (salut, parohia mea, cardurile zilei) ---- */
+.hello{padding:2px 4px 0}
+.hello .today{color:var(--muted);font-size:14px;text-transform:capitalize}
+.hello h2{font-family:var(--body);font-weight:600;font-size:30px;margin:2px 0 0;letter-spacing:-.01em}
+.hcard{border-radius:18px}
+.hc-lab{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:16px}
+.hc-ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.hc-title{display:block;font-family:var(--body);font-weight:600;font-size:22px;line-height:1.25;color:var(--ink);margin-top:6px;overflow-wrap:anywhere}
+.hc-sub{display:block;color:var(--muted);font-size:16px;margin-top:6px}
+.hc-note{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:15px}
+.tcards{display:flex;flex-direction:column;gap:12px}
+button.tcard{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;display:flex;align-items:center;gap:12px;padding:16px 18px}
+.tcard{display:flex;align-items:center;gap:12px;padding:16px 18px}
+.tcard .tc-main{flex:1;min-width:0;display:block}
+.tcard.on{border-color:var(--accent)}
+.tcard .tc-play{flex:none;min-width:96px;font-size:17px;border-radius:12px}
+.hopen{margin-top:-4px}
+.pn{display:flex;flex-direction:column}
+.pn-row{display:grid;grid-template-columns:7.2em 3.6em 1fr;gap:8px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit;font-size:16px}
+.pn-row:first-child{border-top:0}
+.pn-d{color:var(--muted);font-size:14px}
+.pn-row .tl-t{font-weight:700;color:var(--accent)}
+.pn-s{font-weight:600;min-width:0;overflow-wrap:anywhere}
+/* v170: pictograme mai mari in bara de sus, legenda pe doua randuri */
+.top-actions{gap:4px;flex-wrap:nowrap}
+.hbtn{padding:2px 1px}
+.hbtn .iconbtn{width:44px;height:44px;border-radius:13px}
+.hbtn .iconbtn svg{width:26px;height:26px}
+.hbtn .cap{font-size:11px;text-align:center;line-height:1.1;max-width:60px}
+
+/* Audio YouVersion: fereastră mică jos */
+.yv-modal{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}
+.yv-sheet{width:100%;max-width:560px;max-height:78vh;overflow:auto;background:var(--bg,#0b0b0b);color:var(--fg,#f0ede8);border:1px solid var(--accent,#d8b45a);border-bottom:0;border-radius:18px 18px 0 0;padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px))}
+.yv-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.yv-brand{display:flex;align-items:center;gap:10px;min-width:0}
+.yv-logo{font-weight:700;font-size:18px;letter-spacing:.2px}.yv-img{height:26px;width:auto;display:block}
+.yv-sub{font-size:12px;opacity:.7}
+.yv-x{all:unset;cursor:pointer;width:40px;height:40px;display:flex;align-items:center;justify-content:center;font-size:18px;border-radius:50%}
+.yv-tabs{display:flex;gap:8px;margin-bottom:8px}
+.yv-tab{all:unset;cursor:pointer;flex:1;text-align:center;padding:10px 8px;border:1px solid var(--line,#444);border-radius:12px;font-size:15px;font-weight:600}
+.yv-tab.on{border-color:var(--accent,#d8b45a);color:var(--accent,#d8b45a)}
+.yv-ref{font-size:16px;font-weight:700;margin:6px 0}
+.yv-frame{display:block;width:100%;height:min(58vh,460px);border:1px solid var(--line,#444);border-radius:12px;background:#fff}
+.yv-link{display:block;margin:10px 0 4px;color:var(--accent,#d8b45a);font-size:15px;font-weight:600}
+.yv-note{margin:4px 0 0;font-size:12px;opacity:.7}
+body.yv-on{overflow:hidden}
+
+/* Player audio persistent + bara mică */
+.yv-btns{display:flex;gap:2px}
+.yv-modal{pointer-events:auto}
+.yv-min .yv-modal{background:transparent;pointer-events:none}
+.yv-min .yv-sheet{position:fixed;left:-150vw;top:0;width:100vw;pointer-events:none}
+.yv-root:not(.yv-min) .yv-mini{display:none}
+.yv-mini{position:fixed;left:8px;right:8px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:55;display:flex;align-items:center;gap:6px;background:var(--surface,#151515);color:var(--fg,#f0ede8);border:1px solid var(--accent,#d8b45a);border-radius:14px;padding:6px 6px 6px 14px;box-shadow:0 4px 16px rgba(0,0,0,.5)}
+.yv-mini-main{all:unset;cursor:pointer;flex:1;min-width:0;display:block;padding:4px 0}
+.yv-mini-t{display:block;font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.yv-mini-s{display:block;font-size:12px;opacity:.7}
+
+/* Clipire la deschiderea aplicației (anunț principal 3x, apoi chenarul programului 2x) */
+[data-blink]{animation:imp-blink .9s ease-in-out var(--bn,1) both;animation-delay:var(--bd,0s)}
+@keyframes imp-blink{0%,100%{box-shadow:0 0 0 0 transparent;background-color:transparent}50%{box-shadow:0 0 0 4px var(--gold,#d8b45a),0 0 22px 6px rgba(216,180,90,.55);background-color:rgba(216,180,90,.18)}}
+[data-blink]{border-radius:12px}
+@media (prefers-reduced-motion:reduce){[data-blink]{animation:none}}
+
+/* ---- YouTube / Instagram în postări (v180) ---- */
+.emb,.emb-thumb{margin:8px 0;border-radius:12px;overflow:hidden;background:#000}
+.emb-thumb{display:block;width:100%;position:relative;border:0;padding:0;cursor:pointer;aspect-ratio:16/9;background:#111}
+.emb-thumb[data-short]{aspect-ratio:9/16;max-height:70vh}
+.emb-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9}
+.emb-thumb.emb-ig{background:linear-gradient(135deg,#B8860B,#E6C25A 55%,#F5E3A8)}
+.emb-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:28px;display:flex;align-items:center;justify-content:center;padding-left:4px}
+.emb-badge{position:absolute;left:10px;top:10px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px}
+.emb-frame{display:block;width:100%;border:0;background:#000}
+.emb-ig .emb-frame{background:#fff}
+.emb-bar{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;padding:6px 8px;background:var(--surface-2)}
+
+/* ecran complet pentru player (v181) */
+.emb-fs-x{display:none}
+.emb.emb-fs{position:fixed;inset:0;z-index:9999;margin:0;border-radius:0;background:#000;display:flex;flex-direction:column}
+.emb.emb-fs .emb-frame{flex:1;height:100%!important;max-height:none!important;aspect-ratio:auto!important}
+.emb.emb-fs .emb-bar{display:none}
+.emb.emb-fs .emb-fs-x{display:flex;position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);right:12px;z-index:2;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.6);color:#fff;font-size:18px;align-items:center;justify-content:center;cursor:pointer}
+
+/* Editarea orei din programul de pe Acasă (administrator) */
+.tl-row.hn-adm{position:relative;padding-right:46px}
+.hn-edit{position:absolute;right:0;top:50%;transform:translateY(-50%);width:36px;height:36px;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--muted);display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hn-edit svg{width:18px;height:18px}
+
+.hn-add{display:inline-flex;align-items:center;gap:6px;flex:none;white-space:nowrap}.hn-add svg{width:16px;height:16px}
+
+/* Buton muzică de fundal (colțul din stânga sus, lângă titlu) */
+.ttl-row{display:flex;align-items:center;gap:10px}
+.mus-btn{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--muted);display:grid;place-items:center;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mus-btn svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mus-btn.on{color:var(--accent);border-color:var(--accent)}
+.mus-btn:active{transform:scale(.94)}
+
+.tl-live{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font:600 12px/1.5 var(--ui,inherit);vertical-align:middle;white-space:nowrap}
+
+/* ---------- Comunitate în stil „rețea socială” (cunoscut tuturor) ---------- */
+.fb-compose{padding:12px 12px 0;display:flex;flex-direction:column;gap:10px}
+.fb-open{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;cursor:pointer}
+.fb-open:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:999px}
+.fb-pill{flex:1;min-width:0;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:11px 16px;color:var(--muted);font-size:16px;line-height:1.25}
+.fb-quick{display:flex;border-top:1px solid var(--line);margin:0 -4px;padding:2px 0}
+.fb-quick button{flex:1;border:0;background:none;padding:10px 4px;font:inherit;font-size:14px;font-weight:600;color:var(--muted);border-radius:8px;min-height:44px}
+.fb-quick button:active,.fb-act:active{background:var(--surface-2)}
+.fb-dots{border:0;background:none;color:var(--muted);font-size:24px;line-height:1;width:40px;height:40px;border-radius:50%;flex:none}
+.fb-dots:active{background:var(--surface-2)}
+.fb-menu{display:flex;gap:6px;flex-wrap:wrap;background:var(--surface-2);border-radius:10px;padding:6px 8px}
+.fb-stats{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+.fb-stats button{border:0;background:none;color:inherit;font:inherit;padding:4px 0;min-height:32px}
+.fb-bar{display:flex;gap:2px;border-top:1px solid var(--line);padding-top:2px;margin:0 -6px -8px}
+.fb-act{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;background:none;border-radius:8px;min-height:44px;padding:0 4px;font:inherit;font-size:15px;font-weight:600;color:var(--muted);white-space:nowrap}
+.fb-act[aria-pressed="true"]{color:var(--accent);background:var(--accent-soft)}
+.post.prayer .fb-act[aria-pressed="true"]{color:var(--gold);background:var(--gold-soft)}
+.comments.fb-cm{background:none;padding:0;gap:8px}
+.fb-cm .bub{display:inline-block;max-width:100%;background:var(--surface-2);border-radius:16px;padding:8px 12px}
+.fb-cm .bub .nm{display:block;font-weight:700;font-size:14px}
+.fb-cm .bub .t{font-size:15px}
+.fb-cm .cmeta{display:flex;gap:12px;align-items:center;font-size:12px;color:var(--muted);padding:2px 12px 0}
+.fb-cm .cmeta .linkbtn{font-size:12px;padding:0}
+.fb-cform{align-items:center}
+.fb-cform .av{width:32px;height:32px;font-size:13px}
+.fb-cform input{border-radius:999px;background:var(--surface-2);padding:10px 14px}
+.fb-send{flex:none;width:40px;height:40px;border:0;background:none;color:var(--accent);border-radius:50%;display:grid;place-items:center}
+.fb-send svg{width:22px;height:22px}
+.fb-send:active{background:var(--accent-soft)}
+.fb-bar + .comments,.fb-bar + .confirm,.fb-bar + .reportbox{margin-top:16px}
+
+/* =====================================================================
+   TEMA „rețea socială” (v274): fundal gri deschis, carduri albe, butoane rotunde,
+   font de sistem, albastru. Fără animații și fără elemente care apar la pornire.
+   ===================================================================== */
+:root{
+  color-scheme:light;
+  --bg:#FFFFFF; --surface:#FFFFFF; --surface-2:#FAF6EA; --ink:#1A1608; --muted:#6B5F3E;
+  --frame:#D4B15A; --line:#E8DAB0; --accent:#B8860B; --accent-ink:#FFFFFF; --accent-soft:#FBF1D3;
+  --gold:#B8860B; --gold-soft:#FBF1D3;
+  --shadow:0 1px 2px rgba(120,90,10,.18); --fbbtn:#F5EBCB; --danger:#8A6A12; --danger-soft:#FBF1D3;
+  --body:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --display:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    color-scheme:light;
+    --bg:#FFFFFF; --surface:#FFFFFF; --surface-2:#FAF6EA; --ink:#1A1608; --muted:#6B5F3E;
+    --frame:#D4B15A; --line:#E8DAB0; --accent:#B8860B; --accent-ink:#FFFFFF; --accent-soft:#FBF1D3;
+    --gold:#B8860B; --gold-soft:#FBF1D3;
+    --shadow:0 1px 2px rgba(120,90,10,.18); --fbbtn:#F5EBCB;
+  }
+}
+body{background:var(--bg)}
+main{padding-top:8px;gap:8px}
+.card{border:0;border-radius:8px;box-shadow:var(--shadow)}
+.hcard{border-radius:8px}
+.note{border-style:solid;border-color:var(--line)}
+h1,h2{letter-spacing:0}
+h3{text-transform:none;letter-spacing:0;font-size:15px;font-weight:700;color:var(--ink)}
+.hc-lab{text-transform:none;letter-spacing:0}
+
+/* bara de sus */
+.top{background:var(--surface);border-bottom:0;box-shadow:0 1px 2px rgba(0,0,0,.15);padding-top:calc(env(safe-area-inset-top,0px) + 8px);padding-bottom:8px}
+.top h1{color:var(--accent);font:800 30px/1 var(--body);letter-spacing:-.03em}
+.top-actions{gap:8px}
+.hbtn{padding:0}
+.hbtn .cap{display:none}
+.hbtn .iconbtn,.top .iconbtn,.mus-btn{width:40px;height:40px;border:0;border-radius:50%;background:var(--fbbtn);color:var(--ink)}
+.hbtn .iconbtn svg,.top .iconbtn svg{width:22px;height:22px}
+.mus-btn{width:36px;height:36px;color:var(--muted)}
+.mus-btn.on{border:0;color:var(--accent);background:var(--accent-soft)}
+.top .iconbtn[aria-current="true"]{background:var(--accent-soft);color:var(--accent);border:0}
+.badge{background:#B8860B!important}
+
+/* bara de jos */
+.nav{background:var(--surface);border-top:1px solid var(--line);box-shadow:none}
+.nav button{font-size:11px;font-weight:600;color:var(--muted)}
+.nav button[aria-current="true"]{color:var(--accent)}
+
+/* butoane, filtre, câmpuri */
+.btn:not(.ghost):not(.primary):not(.danger){background:var(--fbbtn);border:0;border-radius:6px;color:var(--ink);font-weight:600}
+.btn.primary{background:var(--accent);border:0;border-radius:6px;color:#fff}
+.btn.ghost{border:0}
+.chip-btn{background:var(--fbbtn);border:0;border-radius:999px;color:var(--ink);font-weight:600}
+.chip-btn[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent)}
+.seg{border:0;background:var(--fbbtn);border-radius:8px;overflow:hidden}
+.seg button{color:var(--ink)}
+.seg button+button{border-left:0}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
+input[type=text],input[type=email],input[type=password],input[type=datetime-local],input[type=url],textarea,select{background:var(--surface-2);border:1px solid transparent;border-radius:8px}
+input:focus,textarea:focus{border-color:var(--accent);outline:0}
+.install-bar{display:none}
+
+/* programul de pe Acasă și schelet de încărcare */
+.sk{background:var(--surface);border-radius:8px;box-shadow:var(--shadow)}
+[data-blink]{animation:none!important;box-shadow:none!important}
+.post.prayer,.post.suggestion{border-left:0}
+.fb-compose{padding:12px 12px 0}
+.fb-pill{background:var(--surface-2);border:0}
+.fb-quick{border-top:1px solid var(--line)}
+.fb-bar,.fb-quick{border-color:var(--line)}
+
+/* ---------- Poveștile zilei (povesti-nika.js): tile-uri ca pe Facebook ---------- */
+.pv-row{flex:0 0 auto;display:flex;gap:8px;overflow-x:auto;padding:0;margin:0;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.pv-row::-webkit-scrollbar{display:none}
+.pv-tile{flex:0 0 auto;width:min(130px,calc((100% - 24px)/4));aspect-ratio:1/1.82;position:relative;overflow:hidden;border:0;border-radius:12px;padding:0;cursor:pointer;color:#fff;background:linear-gradient(180deg,#B8860B,#5A4408);box-shadow:var(--shadow)}
+.pv-tile.pv-sf,.pv-tile.pv-pz{background:linear-gradient(180deg,#8A6A12,#5A4408)}
+.pv-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s}
+.pv-tile.ready img{opacity:1}
+.pv-tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.28) 0,transparent 30%,transparent 62%,rgba(0,0,0,.6) 100%);pointer-events:none}
+.pv-ring{position:absolute;left:8px;top:8px;width:36px;height:36px;border-radius:50%;border:3px solid var(--accent);background:#5A4408;display:grid;place-items:center;z-index:2}
+.pv-ring i{display:block;width:14px;height:18px;background:linear-gradient(#FFFFFF,#FFFFFF) center/3px 100% no-repeat,linear-gradient(#FFFFFF,#FFFFFF) center 32%/100% 3px no-repeat}
+.pv-lab{position:absolute;left:7px;right:5px;bottom:8px;text-align:left;font:700 12px/1.2 var(--body);text-shadow:0 1px 3px rgba(0,0,0,.6);z-index:2}
+body.pv-on{overflow:hidden}
+.pv-root{position:fixed;inset:0;z-index:15;background:#000;display:flex;flex-direction:column;color:#fff}
+.pv-bars{display:flex;gap:4px;padding:calc(env(safe-area-inset-top,0px) + 8px) 12px 0}
+.pv-bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.3)}
+.pv-bars i.on{background:#fff}
+.pv-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px}
+.pv-t{font:600 15px/1.2 var(--body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pv-x{border:0;background:rgba(255,255,255,.14);color:#fff;width:40px;height:40px;border-radius:50%;font-size:18px;flex-shrink:0}
+.pv-stage{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:0 8px}
+.pv-img{max-width:100%;max-height:100%;object-fit:contain;border-radius:14px;user-select:none;-webkit-user-drag:none}
+.pv-wait{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.75);font-size:15px}
+.pv-nav{position:absolute;top:0;bottom:0;width:34%;border:0;background:none;padding:0}
+.pv-prev{left:0}.pv-next{right:0}
+.pv-act{display:flex;gap:10px;padding:10px 14px calc(env(safe-area-inset-bottom,0px) + 14px)}
+.pv-act .btn{flex:1;justify-content:center;text-align:center;font-size:16px;min-height:48px}
+.pv-act .pv-save{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.25)}
+.pv-act .btn:disabled{opacity:.5}
+.pv-add{background:linear-gradient(180deg,#B8860B,#5A4408)}
+.pv-plus{position:absolute;left:8px;top:8px;width:36px;height:36px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font:700 28px/1 var(--body);padding-bottom:3px;z-index:2}
+.pv-av{position:absolute;left:8px;top:8px;width:36px;height:36px;border-radius:50%;border:3px solid var(--accent);overflow:hidden;z-index:2;background:#5A4408}
+.pv-av .av{width:100%;height:100%;font-size:13px;border-radius:50%}
+.pv-cap{position:absolute;left:20px;right:20px;bottom:16px;padding:10px 14px;border-radius:12px;background:rgba(0,0,0,.58);font:500 17px/1.35 var(--body);text-align:center;pointer-events:none;display:none;word-break:break-word}
+.pv-capin{padding:8px 14px 0}
+.pv-capin input{width:100%;box-sizing:border-box;min-height:46px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;font:500 16px var(--body);padding:0 14px}
+.pv-err{color:#F5E3A8;padding:6px 14px 0;font-size:14px}
+.pv-act .pv-del{background:rgba(230,194,90,.2);color:#F5E3A8;border-color:rgba(230,194,90,.5)}
+.pv-addroot{z-index:16}
+
+/* Jocuri noi: butonul Jocuri (pe Acasă) și cardul „Cum să devii sfânt” clipesc; cardul clipește până e deschis o dată */
+.hbtn[data-blink="g"]{border-radius:14px}
+.g3d.g-new{animation:g-glow 1.6s ease-in-out infinite}
+@keyframes g-glow{0%,100%{filter:none}50%{filter:brightness(1.22) drop-shadow(0 0 12px #E6C25A)}}
+@media (prefers-reduced-motion:reduce){.g3d.g-new{animation:none}}
+
+/* ---- Fereastra de distribuire a jocurilor ---- */
+.gs-back{align-items:flex-end;padding:0}
+.gs-sheet{width:100%;max-width:480px;margin:0;border-radius:22px 22px 0 0;padding:14px 16px calc(18px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:14px;max-height:92vh;overflow-y:auto}
+.gs-head{display:flex;align-items:center;justify-content:space-between;font-size:18px}
+.gs-prev{border-radius:14px;overflow:hidden;border:1px solid var(--line,#ddd);background:rgba(127,127,127,.08)}
+.gs-prev img{display:block;width:100%;aspect-ratio:1200/630;object-fit:cover;background:#222}
+.gs-prev-t{display:flex;flex-direction:column;gap:2px;padding:10px 12px;font-size:14px;line-height:1.3}
+.gs-prev-t .gs-site{font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.65}
+.gs-prev-t b{font-size:16px}
+.gs-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gs-b{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border:0;border-radius:14px;font:inherit;font-weight:800;font-size:15px;color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:0 4px 0 rgba(0,0,0,.28)}
+.gs-b:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.28)}
+.gs-b svg{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.gs-wa{background:#B8860B}.gs-fb{background:#B8860B}.gs-more{background:#B8860B}.gs-copy{background:#B8860B}
+
+
+/* ---- v302: chenare aurii, numai auriu cu alb ---- */
+.card,.note,.hcard,.sk,.post,.comments,.pv-tile,.gs-prev{border:1px solid var(--frame)!important}
+.btn:not(.ghost),.chip-btn,.seg,.iconbtn,.hbtn .iconbtn,.top .iconbtn,.mus-btn,.fb-pill{border:1px solid var(--frame)!important}
+.btn.primary,.chip-btn[aria-pressed="true"]{border-color:var(--accent)!important}
+.seg button+button{border-left:1px solid var(--frame)!important}
+input[type=text],input[type=email],input[type=password],input[type=datetime-local],input[type=url],textarea,select{border:1px solid var(--frame)!important;background:#fff}
+.top{border-bottom:1px solid var(--frame)!important;box-shadow:none}
+.nav,.dm-bar{border-top:1px solid var(--frame)!important}
+.fb-bar,.fb-quick{border-color:var(--frame)!important}
+.btn.danger{color:var(--accent);border-color:var(--accent)!important}
+.err{color:var(--accent)}
+.badge,.nav .badge{background:var(--accent)!important;color:#fff}
+.g3d{box-shadow:0 8px 0 var(--g3),0 14px 18px rgba(120,90,10,.25),inset 0 2px 0 rgba(255,255,255,.5)}
+
+/* v317: ziua liturgică și sfântul zilei sus, în povestea zilei */
+.pv-top{align-items:flex-start}
+.pv-t.pv-day{white-space:normal;font:600 13px/1.3 var(--body);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden;text-overflow:clip;flex:1;min-width:0;padding-top:2px}
+.pv-act .pv-exp{background:#B8860B;color:#fff;border-color:#B8860B;font-weight:700}
+
+/* v319: Evanghelia/Apostolul zilei – versetele pe rând, ecran întreg */
+.vv-root{position:fixed;inset:0;z-index:15;display:flex;flex-direction:column;color:#fff;background:linear-gradient(180deg,#3a2a8a,#2a7ab0);transition:background .35s;overflow:hidden}
+.vv-top{display:flex;align-items:flex-start;justify-content:space-between;padding:calc(env(safe-area-inset-top,0px) + 10px) 14px 0}
+.vv-ic{border:0;background:none;color:#fff;font-size:26px;line-height:1;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vv-ic.on{color:#ff8fa0}
+.vv-clock{text-align:center;line-height:1.05}.vv-clock b{display:block;font:600 36px/1 var(--body)}.vv-clock small{display:block;margin-top:4px;font:500 13px/1 var(--body);opacity:.85}
+.vv-ref{display:flex;justify-content:space-between;gap:12px;padding:10px 20px 0;font:600 15px/1.2 var(--body)}.vv-ref span{opacity:.8}
+.vv-body{position:relative;z-index:2;flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:18px 20px 120px}
+.vv-txt{font:700 26px/1.3 var(--body);word-break:break-word}.vv-n{margin-right:2px}
+.vv-land{position:absolute;left:0;right:0;bottom:56px;width:100%;height:110px;pointer-events:none;z-index:1}
+.vv-bar{position:relative;z-index:3;display:flex;align-items:center;gap:6px;padding:8px 14px calc(env(safe-area-inset-bottom,0px) + 14px)}
+.vv-share{position:absolute;left:14px;top:-44px;font-size:22px;transform:rotate(-20deg)}
+.vv-nav{flex:1;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.vv-ar{border:0;background:none;color:#fff;font-size:34px;width:52px;height:48px;cursor:pointer}
+.vv-amen{flex:1;max-width:260px;height:46px;border-radius:24px;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.2);color:#fff;font:700 18px var(--body);cursor:pointer}
+.vv-amen i{font-style:normal;opacity:.7;font-weight:400}.vv-amen.vv-last{background:rgba(255,255,255,.35)}
+
+.vv-txt.vv-up{animation:vvup .28s ease-out}.vv-txt.vv-dn{animation:vvdn .28s ease-out}
+@keyframes vvup{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes vvdn{from{opacity:0;transform:translateY(-40px)}to{opacity:1;transform:none}}
+.vv-n{display:none}
+
+/* v321: gesturile le gestionăm noi; sus: data și sfântul zilei (ora e deja în bara telefonului) */
+.vv-root{touch-action:none}.vv-body{touch-action:pan-y}   /* v331: textul lung se derulează nativ */
+.vv-clock{flex:1;min-width:0;padding:2px 8px 0}
+.vv-clock b{font:700 22px/1.15 var(--body)}
+.vv-clock small{font:500 14px/1.3 var(--body);margin-top:5px;opacity:.92;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+
+/* v322: pozele din rând colorate ca ecranul de versete; inelul, linia și chenarul rămân aurii */
+.pv-tile.pv-ev{background:linear-gradient(180deg,#3a2a8a,#2a7ab0)}
+.pv-tile.pv-ap{background:linear-gradient(180deg,#4a2f9a,#ee7f86)}
+.pv-tile.pv-sf{background:linear-gradient(180deg,#4b2a7c,#f2a35a)}
+
+/* Alegerea limbii */
+.lang-row{display:flex;flex-direction:column;align-items:stretch;gap:6px;margin:12px 0 4px}
+.lang-row .seg{display:flex;flex-wrap:nowrap}
+.lang-row .seg button{flex:1 1 0;min-width:0;padding:8px 4px;font-size:13px;white-space:nowrap}
+
+/* v332: explicația Sfinților Părinți, în aplicație */
+.vv-ex{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;color:#fff;background:linear-gradient(180deg,#26256f,#1f3a7a)}
+.vv-ex-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 10px) 14px 6px 20px;font:700 18px/1.2 var(--body)}
+.vv-ex-b{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain;padding:6px 20px calc(env(safe-area-inset-bottom,0px) + 28px)}
+.vv-ex-b h4{margin:18px 0 6px;font:700 14px/1.3 var(--body);opacity:.8;text-transform:uppercase;letter-spacing:.04em}
+.vv-ex-b p{margin:0;font:400 18px/1.55 var(--body)}
+.vv-ex-b small{display:block;margin-top:22px;opacity:.6;font:500 12px var(--body)}
+
+.vv-ex-b .vv-ex-n{display:block;margin:4px 0 6px;font:500 13px var(--body);opacity:.75}
+.vv-ex-load{display:flex;align-items:center;gap:12px;padding:28px 0;font:600 17px/1.4 var(--body);opacity:.95}
+.vv-ex-web{margin-top:10px;padding:12px 18px;border-radius:24px;border:0;font:700 16px var(--body);cursor:pointer}
+.vv-spin{flex:none;width:22px;height:22px;border-radius:50%;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;animation:vvspin .8s linear infinite;display:inline-block}
+.vv-spin.s{width:12px;height:12px;border-width:2px;vertical-align:-1px}
+@keyframes vvspin{to{transform:rotate(360deg)}}
+
+/* v337: Resurse > Sfinții Părinți (Catena Aurea) */
+.pt-root{position:fixed;inset:0;z-index:18;display:flex;flex-direction:column;background:var(--bg);color:var(--ink)}
+.pt-root[hidden]{display:none}
+.pt-top{display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top,0px) + 10px) 10px 10px;border-bottom:1px solid var(--line);background:var(--surface)}
+.pt-top b{flex:1;font:700 18px/1.2 var(--body);text-align:center}
+.pt-back,.pt-x{border:0;background:none;color:var(--ink);font-size:30px;line-height:1;width:44px;height:44px;cursor:pointer;border-radius:50%}
+.pt-x{font-size:22px}
+.pt-body{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:16px 16px calc(env(safe-area-inset-bottom,0px) + 40px)}
+.pt-intro{margin:0 0 14px;color:var(--muted)}
+.pt-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pt-card{all:unset;box-sizing:border-box;cursor:pointer;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 14px;display:flex;flex-direction:column;gap:4px}
+.pt-card b{font:700 18px var(--body)}.pt-card span{font-size:13px;color:var(--muted)}
+.pt-chs{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.pt-ch{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;padding:14px 0;border-radius:12px;background:var(--surface);border:1px solid var(--line);font:700 17px var(--body)}
+.pt-item{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.pt-item h3{margin:0 0 2px;font:700 16px var(--body)}
+.pt-item h4{margin:0 0 8px;font:600 12px/1.3 var(--body);text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.pt-item p{margin:8px 0 0;font:400 17px/1.6 var(--body)}
+.pt-btn{border:0;border-radius:22px;padding:11px 16px;background:#8B0000;color:#fff;font:700 15px var(--body);cursor:pointer}
+.pt-btn.s{padding:7px 12px;font-size:13px}.pt-btn:disabled{opacity:.6}
+.pt-en{color:var(--muted)}.pt-bar{margin-bottom:14px}
+.pt-src{display:block;margin-top:14px;color:var(--muted);font-size:12px}
+.pt-load{display:flex;align-items:center;gap:10px;padding:20px 0;color:var(--muted)}
+.pt-spin{flex:none;width:20px;height:20px;border-radius:50%;border:3px solid var(--line);border-top-color:#8B0000;animation:vvspin .8s linear infinite;display:inline-block}
+.pt-card.wide{width:100%}
+.pt-part{margin:18px 0 8px;font:700 13px var(--body);text-transform:uppercase;letter-spacing:.05em;color:#8B0000}
+.pt-row{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;padding:12px 14px;margin-bottom:8px;border-radius:12px;background:var(--surface);border:1px solid var(--line);font:600 16px/1.35 var(--body)}
+.pt-h2{margin:4px 0 14px;font:700 21px/1.3 var(--body)}
+.pt-txt{margin-top:14px;white-space:pre-line;font:400 18px/1.7 var(--body)}
+.pt-nav{display:flex;justify-content:space-between;gap:10px;margin-top:24px}
+
+/* v341: cititor de cărți */
+.pt-btn.wide{width:100%;margin-bottom:6px}
+.pt-tools{position:sticky;top:-16px;z-index:2;display:flex;gap:6px;justify-content:center;padding:10px 0;margin:-16px -16px 6px;background:var(--surface);border-bottom:1px solid var(--line)}
+.pt-tools button{min-width:44px;height:40px;border-radius:20px;border:1px solid var(--line);background:transparent;color:inherit;font:700 15px var(--body);cursor:pointer}
+.pt-tools button.on{background:#8B0000;color:#fff;border-color:#8B0000}
+.pt-read{max-width:720px;margin:0 auto;padding:8px 2px 0;font-size:var(--fs,19px);line-height:var(--lh,1.7)}
+.pt-read[data-ff="serif"]{font-family:Georgia,"Times New Roman",serif}
+.pt-read h2{margin:6px 0 16px;font-size:1.2em;line-height:1.3}
+.pt-read p{margin:0 0 1em;font-size:1em}
+.pt-kicker{font:700 .62em var(--body);text-transform:uppercase;letter-spacing:.05em;color:#8B0000}
+.pt-miss{opacity:.55;font-style:italic}
+.pt-prog{display:flex;align-items:center;gap:8px;margin:0 0 14px;font:500 .7em var(--body);opacity:.75}
+.pt-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:28px 0 8px;font:600 .75em var(--body)}
+.pt-det{margin:0 0 8px;border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
+.pt-det>summary{cursor:pointer;padding:12px 14px;font:700 15px/1.3 var(--body);list-style-position:inside}
+.pt-det .pt-row{border-radius:0;border-width:1px 0 0;margin:0}
+.pt-det.top>summary{font-size:16px}
+.pt-root[data-th="sepia"] .pt-body,.pt-root[data-th="sepia"] .pt-top,.pt-root[data-th="sepia"] .pt-tools{background:#f4ecd8;color:#3b3225;border-color:#e0d4b8}
+.pt-root[data-th="dark"] .pt-body,.pt-root[data-th="dark"] .pt-top,.pt-root[data-th="dark"] .pt-tools{background:#121212;color:#d8d8d8;border-color:#2a2a2a}
+.pt-root[data-th="dark"] .pt-back,.pt-root[data-th="dark"] .pt-x,.pt-root[data-th="sepia"] .pt-back,.pt-root[data-th="sepia"] .pt-x{color:inherit}
+
+.pt-wip{margin:0 0 16px;padding:12px 14px;border:1px dashed var(--line);border-radius:14px;background:var(--surface);display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--muted)}
+.pt-wip b{color:var(--fg);font-size:15px}.pt-wip em{font-style:normal;font-size:13px}
+.pt-pb{display:block;height:5px;border-radius:3px;background:rgba(128,128,128,.22);overflow:hidden;width:100%;margin-top:4px}
+.pt-pb b{display:block;height:100%;background:#8B0000;border-radius:3px;font-size:0}
+.pt-card span.pt-wipl{font-size:12px;color:#8B0000}.pt-card span.pt-ok{font-size:12px;color:#2e7d32}
+
+/* v362: icoane pe fundalul versetelor, pe rând: Pantocrator / Theotokos; textul stă deasupra */
+.vv-bg{position:absolute;inset:0;z-index:-1;pointer-events:none;background:#14102e}
+.vv-bgi{position:absolute;inset:0;background-size:cover;background-position:center;background-repeat:no-repeat;opacity:0;transition:opacity .45s ease}
+.vv-bgi[data-i="0"]{background-image:url(icoane/pantocrator.jpg)}
+.vv-bgi[data-i="1"]{background-image:url(icoane/theotokos.jpg)}
+.vv-bgi.on{opacity:1}
+.vv-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,6,28,.62) 0,rgba(8,6,28,.70) 50%,rgba(8,6,28,.80) 100%)}
+.vv-land{display:none}
+.vv-txt,.vv-clock,.vv-ref{text-shadow:0 1px 4px rgba(0,0,0,.65)}
+
+/* v363: icoanele încep sub text (nu acoperă fețele) */
+.vv-bgi{top:38%;background-position:center top;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 12%);mask-image:linear-gradient(180deg,transparent 0,#000 12%)}
+.vv-bg::after{background:linear-gradient(180deg,rgba(8,6,28,.15) 0,rgba(8,6,28,.35) 50%,rgba(8,6,28,.70) 100%)}
+
+/* v366: postările lungi se restrâng cu „Citește tot" */
+.text-long summary{list-style:none;cursor:pointer}.text-long summary::-webkit-details-marker{display:none}
+.text-long .tl-pre{display:block;white-space:pre-wrap}.text-long .tl-more{display:inline-block;margin-top:6px;font-weight:600;color:var(--accent,#7a5c2e)}
+.text-long[open] summary{display:none}.text-long .text{white-space:pre-wrap}
+
+.nika-av img{transform:scale(1.2);object-fit:cover}
+
+/* Tastatura deschisă: bara de scris stă deasupra ei, ultimul mesaj rămâne vizibil */
+.dm-bar{bottom:var(--kb,0px)}
+main.thread{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 88px + var(--kb,0px))}
+
+/* v441: Utrenia și Vecernia în story-uri; textul lung se derulează în jos, în același spațiu ca Apostolul/Evanghelia zilei */
+.pv-tile.pv-ut{background:linear-gradient(180deg,#3b2470,#d98a3d)}
+.pv-tile.pv-ve{background:linear-gradient(180deg,#2a2160,#b5527a)}
+.vv-root.vv-slj .vv-txt{font:500 20px/1.55 var(--body);white-space:pre-wrap;text-align:left}
+/* v442: ecranul Utrenia/Vecernia: fără icoană, culorile urmează setarea telefonului (întunecat = negru cu scris alb; luminos = alb cu scris albastru închis) */
+.vv-root.vv-slj{background:#fff;color:#14102e}
+.vv-root.vv-slj .vv-bg{display:none}
+.vv-root.vv-slj .vv-txt,.vv-root.vv-slj .vv-clock,.vv-root.vv-slj .vv-ref{text-shadow:none}
+.vv-root.vv-slj .vv-ic,.vv-root.vv-slj .vv-ar{color:#14102e}
+.vv-root.vv-slj .vv-ic.on{color:#c0304a}
+.vv-root.vv-slj #vv-ver{color:#14102e}
+@media (prefers-color-scheme:dark){
+.vv-root.vv-slj{background:#000;color:#fff}
+.vv-root.vv-slj .vv-ic,.vv-root.vv-slj .vv-ar{color:#fff}
+.vv-root.vv-slj .vv-ic.on{color:#ff8fa0}
+.vv-root.vv-slj #vv-ver{color:#fff}
+}
+/* v443: paragrafe separate și spațiu mai mare în Utrenia/Vecernia */
+.vv-root.vv-slj .vv-body{padding:20px 22px 140px}
+.vv-root.vv-slj .vv-txt{line-height:1.75;white-space:normal}
+.vv-root.vv-slj .vv-p{margin:0 0 22px}
+.vv-root.vv-slj .vv-p.vv-h{margin:38px 0 14px;padding-top:18px;border-top:1px solid currentColor;border-top-color:rgba(128,128,128,.45);font-weight:700;letter-spacing:.3px}
+.vv-root.vv-slj .vv-p:first-child{margin-top:0;padding-top:0;border-top:0}
+.vv-root.vv-slj #vv-ver{padding:6px 22px 8px!important;line-height:1.4}
+
+/* Rugăciunile zilei (Comunitate): rând de carduri înalte, derulabil pe orizontală, ca poveștile din Facebook; sub el, zidul comunității */
+.pz{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;margin:0 0 10px;padding:0 0 4px;scrollbar-width:none}
+.pz::-webkit-scrollbar{display:none}
+/* v468: rugăciunile arată ca story-urile: icoană, cruce, titlu jos */
+.pz-btn{all:unset;box-sizing:border-box;cursor:pointer;position:relative;isolation:isolate;flex:0 0 min(130px,calc((100% - 24px)/4));aspect-ratio:1/1.82;overflow:hidden;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;padding:8px 5px 8px 7px;border-radius:12px;border:1px solid var(--frame);color:#fff;box-shadow:var(--shadow);background:#14102e}
+.pz-btn::before{content:"";position:absolute;left:0;right:0;top:36%;bottom:0;z-index:-2;background:url("icoane/pantocrator.jpg") center top/cover no-repeat;-webkit-mask-image:linear-gradient(transparent,#000 14%);mask-image:linear-gradient(transparent,#000 14%)}
+.pz-c1::before,.pz-c2::before,.pz-c4::before{background-image:url("icoane/theotokos.jpg")}
+.pz-btn::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 55%,rgba(8,6,28,.88))}
+.pz-btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.pz-btn:active{filter:brightness(1.12)}
+.pz-t{font:700 12px/1.2 var(--body);text-shadow:0 1px 3px rgba(0,0,0,.8);overflow-wrap:break-word;hyphens:none}
+.pz-s{font-size:11px;line-height:1.15;opacity:.92;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+.wall-compact .fb-quick{display:none}
+.pz-fab{all:unset;box-sizing:border-box;position:fixed;right:16px;bottom:calc(var(--nav-h,62px) + 16px + env(safe-area-inset-bottom,0px));width:54px;height:54px;border-radius:50%;background:var(--gold);color:var(--surface);font-size:32px;line-height:54px;text-align:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35);z-index:40}
+.pz-fab:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+
+/* Player audio pentru comentariile Sfinților Părinți */
+.vv-ex-audio{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 4px}
+.vv-ex-play{border:1px solid rgba(255,255,255,.32);border-radius:22px;padding:9px 16px;background:rgba(255,255,255,.12);color:#fff;font:700 14px var(--body);cursor:pointer}
+.vv-ex-play:disabled{opacity:.55;cursor:wait}
+.vv-ex-audio-status{font:500 12px/1.4 var(--body);opacity:.8}
+.vv-ex-audio audio{width:100%;max-width:420px;height:40px;margin-top:5px}
+
+/* ---- Hartă 3D Google: orașul la pornire + bisericile (v474) ---- */
+.n3d,.n3d-intro{position:fixed;inset:0;background:#0b1220;overflow:hidden}
+.n3d{z-index:400}
+.n3d-intro{z-index:9999;transition:opacity .7s ease}
+.n3d-intro.out{opacity:0;pointer-events:none}
+.n3d-host{position:absolute;inset:0}
+.n3d-intro .n3d-host{opacity:0;transition:opacity 1.2s ease}
+.n3d-intro.on .n3d-host{opacity:1}
+.n3d-logo{position:absolute;left:50%;top:50%;width:min(62vw,300px);height:auto;transform:translate(-50%,-50%);opacity:.72;pointer-events:none;filter:drop-shadow(0 2px 14px rgba(0,0,0,.55))}
+.n3d-skip{position:absolute;right:16px;top:calc(env(safe-area-inset-top,0px) + 14px);border:1px solid rgba(255,255,255,.55);background:rgba(0,0,0,.35);color:#fff;border-radius:999px;padding:8px 18px;font:600 15px/1 "Source Sans 3",system-ui,sans-serif;cursor:pointer}
+.n3d-load{position:absolute;left:0;right:0;top:50%;text-align:center;color:#fff;font:600 16px "Source Sans 3",system-ui,sans-serif;pointer-events:none;text-shadow:0 1px 6px #000}
+.n3d-top{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 10px) 12px 24px;background:linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,0));color:#fff;pointer-events:none}
+.n3d-top .n3d-x{pointer-events:auto;flex:none;width:42px;height:42px;border-radius:50%;border:0;background:rgba(0,0,0,.5);color:#fff;font-size:30px;line-height:1;cursor:pointer}
+.n3d-t{font:700 17px/1.25 "Source Sans 3",system-ui,sans-serif;text-shadow:0 1px 6px #000}
+.n3d-bot{position:absolute;left:0;right:0;bottom:0;display:flex;gap:8px;flex-wrap:wrap;padding:24px 12px calc(env(safe-area-inset-bottom,0px) + 14px);background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.65))}
+.n3d-go{flex:1 1 150px;text-align:center;text-decoration:none;background:#B8860B;color:#fff;border-radius:999px;padding:12px 16px;font:700 15px/1.2 "Source Sans 3",system-ui,sans-serif}
+.n3d-go.alt{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.5)}
+.n3d-word{position:absolute;left:0;right:0;top:calc(50% + min(34vw,170px));text-align:center;color:rgba(255,255,255,.78);font:700 44px/1 "Source Sans 3",system-ui,sans-serif;letter-spacing:.28em;text-indent:.28em;text-shadow:0 2px 14px rgba(0,0,0,.6);pointer-events:none}

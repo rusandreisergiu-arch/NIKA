@@ -1,0 +1,115 @@
+/* Shorts NIKA */
+html.sn-lock,html.sn-lock body{overflow:hidden;overscroll-behavior:none}
+#sn-overlay{position:fixed;inset:0;z-index:10000;background:#000;color:#fff;display:flex;flex-direction:column;overscroll-behavior:none;font-family:inherit}
+#sn-overlay[hidden]{display:none}
+.sn-top{display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top,0px) + 8px) 10px 8px;flex:none}
+.sn-back{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;border-radius:99px;padding:8px 14px;font-size:15px;font-weight:600;cursor:pointer;flex:none}
+.sn-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;min-width:0}
+.sn-chips::-webkit-scrollbar{display:none}
+.sn-chip{flex:none;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;border-radius:99px;padding:6px 12px;font-size:13px;cursor:pointer}
+.sn-chip[aria-pressed="true"]{background:#fff;color:#000;font-weight:700}
+.sn-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;position:relative}
+.sn-frame{position:relative;height:100%;max-width:100%;aspect-ratio:9/16;background:#000;overflow:hidden}
+.sn-frame iframe,#sn-player{position:absolute;inset:0;width:100%;height:100%;border:0}
+.sn-layer{position:absolute;inset:0;z-index:2;touch-action:none;cursor:pointer}
+.sn-ico{position:absolute;left:50%;top:50%;z-index:3;transform:translate(-50%,-50%);width:72px;height:72px;border-radius:50%;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;font-size:30px;padding-left:5px;pointer-events:none}
+.sn-ico.on{display:flex}
+.sn-spin{position:absolute;left:50%;top:50%;z-index:3;width:40px;height:40px;margin:-20px 0 0 -20px;border:3px solid rgba(255,255,255,.25);border-top-color:#fff;border-radius:50%;animation:snspin .8s linear infinite;display:none;pointer-events:none}
+.sn-spin.on{display:block}
+@keyframes snspin{to{transform:rotate(360deg)}}
+.sn-side{position:absolute;right:10px;top:50%;transform:translateY(-50%);z-index:4;display:flex;flex-direction:column;gap:12px}
+.sn-side button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.55);color:#fff;font-size:22px;cursor:pointer;line-height:1}
+.sn-info{flex:none;padding:10px 16px 6px;min-height:78px}
+.sn-ch{font-weight:700;font-size:15px}
+.sn-tt{font-size:13px;opacity:.85;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sn-row{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:12px;opacity:.8}
+.sn-row a{color:#fff}
+.sn-bar{flex:none;position:relative;height:24px;display:flex;align-items:center;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent;margin-bottom:env(safe-area-inset-bottom,0px)}
+.sn-trk{display:block;position:relative;width:100%;height:4px;background:rgba(255,255,255,.25);border-radius:2px;transition:height .12s}
+.sn-trk i{display:block;position:relative;height:100%;width:0;background:#fff;border-radius:2px}
+.sn-trk i::after{content:"";position:absolute;right:-6px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.35);transform:scale(.8);transition:transform .12s}
+.sn-bar.on .sn-trk{height:7px}.sn-bar.on .sn-trk i::after{transform:scale(1.4)}
+.sn-tm{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);background:rgba(0,0,0,.7);padding:3px 9px;border-radius:10px;font-size:13px;font-weight:600;pointer-events:none}
+.sn-tm[hidden]{display:none}
+#sn-overlay.sn-clean .sn-bar{display:flex!important;position:absolute;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 66px);margin:0;z-index:9}
+.sn-msg{position:absolute;left:24px;right:24px;top:50%;transform:translateY(-50%);text-align:center;font-size:16px;line-height:1.4;z-index:6}
+@media (min-width:700px){.sn-frame{height:calc(100% - 8px)}}
+
+/* Grila din Comunitate: rânduri de câte 3, 9:16 */
+.snf-host{position:absolute;z-index:1;display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none;box-sizing:border-box}
+.snf-host::-webkit-scrollbar{display:none}
+.snf-host .snf-tile{flex:0 0 calc((100% - 12px) / 3.2);scroll-snap-align:start}
+.snf-host[hidden]{display:none}
+.snf-tile{position:relative;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:#111 center/cover no-repeat;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.snf-tile iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;opacity:0;transition:opacity .35s}
+.snf-tile iframe.on{opacity:1}
+.snf-hit{position:absolute;inset:0;z-index:2}
+/* Ecran complet curat: doar videoul, fără butoane, titlu sau bară */
+#sn-overlay.sn-clean .sn-top,#sn-overlay.sn-clean .sn-info,#sn-overlay.sn-clean .sn-side,#sn-overlay.sn-clean .sn-ico{display:none!important}
+#sn-overlay.sn-clean .sn-stage{position:absolute;inset:0}
+#sn-overlay.sn-clean .sn-frame{width:100%;height:100%;aspect-ratio:auto;max-width:none}
+
+/* Distribuie (doar în ecran complet) */
+.sn-share{display:none;position:absolute;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);z-index:7;width:48px;height:48px;border-radius:50%;border:0;background:rgba(0,0,0,.45);align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#sn-overlay.sn-clean .sn-share{display:flex}
+/* Fără titlul și sigla YouTube: playerul se mută în sus și se mărește în jos, iar benzile negre taie bara de sus */
+#sn-overlay.sn-clean{--crop:clamp(0px,calc((100dvh - 100vw * 16 / 9) / 2),110px)}
+#sn-overlay.sn-clean .sn-frame iframe,#sn-overlay.sn-clean #sn-player{top:calc(var(--crop) * -1);height:calc(100% + var(--crop) * 2);left:0;right:0;bottom:auto}
+/* Tile-uri: playerul e randat de 4 ori mai mare, micșorat și mărit puțin peste tile (1,35x). Titlul, sigla și butoanele YouTube ies în afara tile-ului și se taie. */
+.snf-tile{container-type:inline-size}
+.snf-tile iframe{inset:auto;left:-17.5cqw;top:-31.12cqw;width:400cqw;height:711.12cqw;transform:scale(.3375);transform-origin:0 0}
+
+/* Măști negre peste interfața YouTube din player (ecran complet) */
+.sn-mask{display:none;position:absolute;background:#000;pointer-events:none;z-index:6}
+#sn-overlay.sn-clean .sn-mask{display:block}
+.sn-mt{left:0;right:0;top:0;height:84px}
+.sn-mb{left:0;right:0;bottom:0;height:calc(env(safe-area-inset-bottom,0px) + 72px)}
+.sn-dot{right:-16px;bottom:calc(env(safe-area-inset-bottom,0px) + 2px);width:104px;height:104px;border-radius:50%}
+.sn-share{z-index:8}
+
+/* Mesaj când shorturile nu s-au putut încărca */
+.snf-note{display:block;width:100%;box-sizing:border-box;padding:12px 14px;border:1px dashed currentColor;border-radius:12px;background:transparent;color:inherit;opacity:.75;font:inherit;font-size:.9em;text-align:center;cursor:pointer}
+.snf-note small{display:block;margin-top:4px;opacity:.7;font-size:.8em}
+
+/* Sigla NIKA în banda de sus (ecran complet) */
+#sn-overlay.sn-clean .sn-mt{display:flex;align-items:flex-end;justify-content:center;box-sizing:border-box;padding-bottom:14px}
+.sn-brand{text-align:center;line-height:1}
+.sn-brand b{display:block;font:700 22px/1 "Alegreya",Georgia,serif;letter-spacing:.14em;color:var(--accent,#DDB666)}
+.sn-brand small{display:block;margin-top:5px;font:500 11px/1.1 "Source Sans 3",system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#d5d9e0;opacity:.9}
+/* Buton Comentarii (jos, lângă Distribuie) */
+.sn-cmbtn{display:none;position:absolute;left:92px;right:76px;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);height:48px;z-index:7;box-sizing:border-box;border:1px solid rgba(255,255,255,.28);border-radius:24px;background:rgba(255,255,255,.08);color:#fff;align-items:center;gap:10px;padding:0 16px;font:600 15px/1 "Source Sans 3",system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#sn-overlay.sn-clean .sn-cmbtn{display:flex}
+.sn-cmbtn b{margin-left:auto;font-weight:600;opacity:.85}
+/* Panou comentarii: stă peste video, videoul rămâne vizibil deasupra */
+.sn-cm{position:absolute;inset:0;z-index:20}
+.sn-cm[hidden]{display:none}
+.sn-cm-back{position:absolute;inset:0}
+.sn-cm-sheet{position:absolute;left:0;right:0;bottom:0;height:min(64dvh,580px);display:flex;flex-direction:column;background:var(--surface,#161D27);color:var(--ink,#E4E9F0);border-radius:18px 18px 0 0;border-top:1px solid var(--line,#2A3544);box-shadow:0 -10px 30px rgba(0,0,0,.5);transition:transform .2s;padding-bottom:env(safe-area-inset-bottom,0px)}
+.sn-cm-grab{touch-action:none;padding:8px 14px 4px;cursor:grab}
+.sn-cm-grab>i{display:block;width:44px;height:5px;border-radius:3px;background:var(--line,#2A3544);margin:0 auto 6px;opacity:.9}
+.sn-cm-head{display:flex;align-items:center;justify-content:space-between;font:700 17px/1.2 "Source Sans 3",system-ui,sans-serif}
+.sn-cm-head button{background:none;border:0;color:inherit;font-size:18px;padding:6px 8px;cursor:pointer}
+.sn-cm-list{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:6px 14px;overscroll-behavior:contain}
+.sn-cm-empty{padding:28px 8px;text-align:center;color:var(--muted,#98A4B5)}
+.sn-cm-item{display:flex;gap:10px;padding:8px 0}
+.sn-cm-body{min-width:0;flex:1;font:400 15px/1.35 "Source Sans 3",system-ui,sans-serif}
+.sn-cm-time{color:var(--muted,#98A4B5);font-size:12px;margin-left:4px}
+.sn-cm-text{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:2px}
+.sn-cm-del{background:none;border:0;color:var(--muted,#98A4B5);font-size:12px;padding:4px 0;cursor:pointer}
+.sn-cm-form{display:flex;gap:8px;padding:8px 12px 12px;border-top:1px solid var(--line,#2A3544)}
+.sn-cm-form[hidden]{display:none}
+.sn-cm-form input{flex:1;min-width:0;height:44px;box-sizing:border-box;border-radius:22px;border:1px solid var(--line,#2A3544);background:var(--surface-2,#1C2531);color:inherit;padding:0 16px;font:400 16px "Source Sans 3",system-ui,sans-serif}
+.sn-cm-form button{height:44px;padding:0 18px;border-radius:22px;border:0;background:var(--accent,#DDB666);color:var(--accent-ink,#0F141B);font:700 15px "Source Sans 3",system-ui,sans-serif;cursor:pointer}
+
+/* Apreciere (inimioară), jos în stânga */
+.sn-likebtn{display:none;position:absolute;left:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);width:72px;height:48px;z-index:7;box-sizing:border-box;border:1px solid rgba(255,255,255,.28);border-radius:24px;background:rgba(255,255,255,.08);color:#fff;align-items:center;justify-content:center;gap:6px;padding:0 10px;font:600 15px/1 "Source Sans 3",system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#sn-overlay.sn-clean .sn-likebtn{display:flex}
+.sn-likebtn svg{fill:none;transition:transform .15s}
+.sn-likebtn.on svg{fill:#ff5a6e;stroke:#ff5a6e;transform:scale(1.12)}
+.sn-likebtn b{font-weight:600;min-width:0}
+
+.sn-sharelink{border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;border-radius:99px;padding:6px 14px;font:600 13px/1 inherit;cursor:pointer;margin-left:auto;margin-right:12px}
+
+/* Tile cu sigla canalului (Cugetări apologetice): fără video, doar logoul; atingerea deschide linkul YouTube */
+.snf-tile.snf-logo{display:flex;align-items:center;justify-content:center;background:#111;text-decoration:none;color:inherit}
+.snf-tile.snf-logo img{width:78%;height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;pointer-events:none;-webkit-user-drag:none;user-select:none}

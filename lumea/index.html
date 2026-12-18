@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lumea Credinței</title>
+<!-- v2.0 -->
+<meta name="application-name" content="Lumea Credinței">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Lumea Credinței">
+<meta name="theme-color" content="#0d0a07">
+</head>
+<body>
+<style>
+:root {
+  --bg: #0d0a07; --fg: #f5e8c8; --fg2: #b89b6a;
+  --gold: #c9933a; --gold-light: #e8b95a;
+  --ui-bg: rgba(12,8,4,0.82); --ui-border: rgba(180,140,70,0.32);
+  color-scheme: dark;
+  --fd: 'Cinzel','Segoe UI',Verdana,sans-serif;
+  --fb: 'EB Garamond','Segoe UI',Verdana,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--fg);font-family:var(--fd);user-select:none;-webkit-user-select:none}
+body{padding-left:max(0px,env(safe-area-inset-left,0px));padding-right:max(0px,env(safe-area-inset-right,0px));padding-block:0}
+canvas#c{display:block;position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+#vignette{position:fixed;inset:0;pointer-events:none;z-index:12;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 58%,rgba(0,0,0,.30) 100%)}
+
+/* ── ECRAN LOADING ── */
+#screen-loading{
+  position:fixed;inset:0;z-index:200;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:radial-gradient(ellipse at center,#1a1008 0%,#060402 100%);
+  padding:40px;gap:0;text-align:center;
+}
+#loading-cross{font-size:clamp(2.5rem,10vw,4rem);color:var(--gold);animation:glow 2s ease-in-out infinite;margin-bottom:24px;line-height:1}
+#loading-title{font-size:clamp(1.2rem,4vw,2rem);font-weight:400;letter-spacing:.14em;color:var(--gold-light);margin-bottom:8px}
+#loading-msg{font-family:var(--fb);font-style:italic;font-size:clamp(.7rem,2.2vw,.9rem);color:var(--fg2);letter-spacing:.05em;margin-bottom:32px;min-height:1.4em}
+#loading-bar-wrap{width:min(340px,80vw);height:6px;background:rgba(180,140,70,.15);border:1px solid var(--ui-border);border-radius:3px;overflow:hidden;margin-bottom:12px}
+#loading-bar{height:100%;width:0%;background:linear-gradient(90deg,#c9933a,#e8b95a);border-radius:3px;transition:width .15s ease}
+#loading-pct{font-size:.62rem;letter-spacing:.1em;color:var(--fg2);font-family:var(--fb)}
+
+/* ── ECRAN START ── */
+#screen-start{
+  position:fixed;inset:0;z-index:100;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:radial-gradient(ellipse at center,#1a1008 0%,#060402 100%);
+  padding:max(24px,env(safe-area-inset-top,0px)) max(24px,env(safe-area-inset-right,0px)) max(24px,env(safe-area-inset-bottom,0px)) max(24px,env(safe-area-inset-left,0px));
+  gap:0;text-align:center;
+}
+#start-cross{font-size:clamp(2rem,8vw,3.5rem);color:var(--gold);margin-bottom:16px;animation:glow 3s ease-in-out infinite;line-height:1}
+@keyframes glow{0%,100%{text-shadow:0 0 12px rgba(200,150,50,.4)}50%{text-shadow:0 0 28px rgba(200,150,50,.9),0 0 50px rgba(200,150,50,.3)}}
+#start-title{font-size:clamp(1.6rem,6vw,3rem);font-weight:400;letter-spacing:.14em;color:var(--gold-light);text-wrap:balance;line-height:1.2;margin-bottom:8px}
+#start-sub{font-family:var(--fb);font-style:italic;font-size:clamp(.8rem,2.5vw,1rem);color:var(--fg2);letter-spacing:.06em;margin-bottom:36px}
+.sdiv{width:120px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin-bottom:32px}
+.start-btn{
+  font-family:var(--fd);font-size:clamp(.82rem,2.3vw,.95rem);letter-spacing:.16em;
+  border-radius:3px;padding:13px 38px;cursor:pointer;text-transform:uppercase;
+  transition:opacity .2s,transform .15s;margin-bottom:12px;
+}
+.start-btn:active{transform:scale(.97)}
+#btn-play{color:var(--bg);background:linear-gradient(135deg,#c9933a,#e8b95a,#c9933a);border:none}
+#btn-play:hover{opacity:.88;transform:scale(1.03)}
+#btn-continue{color:var(--fg2);background:transparent;border:1px solid var(--ui-border);display:none}
+#btn-continue:hover{border-color:var(--gold);color:var(--gold)}
+#start-trad{font-size:.62rem;letter-spacing:.1em;color:rgba(180,140,70,.45);margin-top:28px;text-transform:uppercase}
+#start-ver{position:absolute;bottom:max(14px,env(safe-area-inset-bottom,0px));font-size:.58rem;letter-spacing:.1em;color:rgba(180,140,70,.3)}
+#world-name-wrap{display:flex;flex-direction:column;align-items:center;gap:6px;margin-bottom:20px;width:100%}
+#world-name-label{font-size:.62rem;letter-spacing:.12em;color:var(--fg2);text-transform:uppercase}
+#world-name-input{font-family:var(--fb);font-style:italic;font-size:.95rem;letter-spacing:.06em;background:rgba(255,255,255,.05);border:1px solid var(--ui-border);border-radius:3px;color:var(--gold-light);padding:8px 16px;text-align:center;width:min(260px,80vw);outline:none;transition:border-color .2s}
+#world-name-input:focus{border-color:var(--gold)}
+#world-name-input::placeholder{color:rgba(180,140,70,.3)}
+
+/* ── PLOAIE ── */
+#rain-canvas{position:fixed;inset:0;pointer-events:none;z-index:15;display:none;opacity:0;transition:opacity 1.5s}
+/* ── FULGER ── */
+#lightning-flash{position:fixed;inset:0;pointer-events:none;z-index:16;background:rgba(200,220,255,0);display:none}
+/* ── MUSIC BTN ── */
+#music-btn{position:fixed;top:max(10px,env(safe-area-inset-top,0px));right:max(52px,calc(env(safe-area-inset-right,0px)+48px));width:34px;height:34px;border-radius:50%;background:var(--ui-bg);border:1px solid var(--ui-border);color:var(--fg2);font-size:.8rem;display:none;align-items:center;justify-content:center;cursor:pointer;z-index:22;backdrop-filter:blur(6px);transition:background .15s}
+#music-btn:active{background:rgba(180,140,70,.38)}
+#weather-orb{position:fixed;top:max(10px,env(safe-area-inset-top,0px));right:max(10px,env(safe-area-inset-right,0px));width:34px;height:34px;border-radius:50%;background:var(--ui-bg);border:1px solid var(--ui-border);color:var(--fg2);font-size:.9rem;display:none;align-items:center;justify-content:center;cursor:pointer;z-index:22;backdrop-filter:blur(6px);transition:background .15s}
+#weather-orb:active{background:rgba(180,140,70,.25)}
+
+/* ── MENIU PAUZA ── */
+#screen-pause{
+  position:fixed;inset:0;z-index:90;
+  display:none;flex-direction:column;align-items:center;justify-content:center;
+  background:rgba(6,4,2,.88);backdrop-filter:blur(6px);
+  padding:max(24px,env(safe-area-inset-top,0px)) max(24px,env(safe-area-inset-right,0px)) max(24px,env(safe-area-inset-bottom,0px)) max(24px,env(safe-area-inset-left,0px));
+  gap:16px;text-align:center;
+}
+#pause-title{font-size:clamp(1.2rem,4vw,1.8rem);letter-spacing:.16em;color:var(--gold-light);margin-bottom:4px}
+#pause-stats{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;margin:6px 0 10px;font-family:var(--fb);font-size:.68rem;color:rgba(200,170,100,.8);text-align:left;max-width:260px;width:100%}
+.pstat-label{color:rgba(160,130,70,.7)}
+.pstat-val{color:var(--gold);font-weight:bold;text-align:right}
+.pause-btn{
+  font-family:var(--fd);font-size:.8rem;letter-spacing:.14em;
+  color:var(--fg2);background:var(--ui-bg);border:1px solid var(--ui-border);
+  border-radius:3px;padding:11px 32px;cursor:pointer;text-transform:uppercase;
+  transition:border-color .2s,color .2s;width:220px;max-width:90vw;
+}
+.pause-btn:hover{border-color:var(--gold);color:var(--gold)}
+#pause-coords{font-size:.65rem;letter-spacing:.08em;color:var(--fg2);font-family:var(--fb);margin-top:8px}
+
+/* ── HUD ── */
+#hud{position:fixed;top:max(10px,env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);font-size:.52rem;letter-spacing:.12em;color:rgba(245,232,200,.55);pointer-events:none;z-index:21;white-space:nowrap;display:none}
+#time-orb{position:fixed;top:max(10px,env(safe-area-inset-top,0px));right:max(50px,calc(env(safe-area-inset-right,0px)+46px));width:34px;height:34px;border-radius:50%;background:var(--ui-bg);border:1px solid var(--ui-border);font-size:.85rem;display:flex;align-items:center;justify-content:center;cursor:default;z-index:22;backdrop-filter:blur(6px)}
+#save-orb{position:fixed;top:max(10px,env(safe-area-inset-top,0px));left:max(52px,calc(env(safe-area-inset-left,0px)+48px));width:34px;height:34px;border-radius:50%;background:var(--ui-bg);border:1px solid var(--ui-border);color:var(--fg2);font-size:.85rem;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:22;backdrop-filter:blur(6px);transition:background .15s}
+#save-orb:active{background:rgba(180,140,70,.25)}
+#shot-btn,#rot-btn{position:fixed;top:max(10px,env(safe-area-inset-top,0px));width:34px;height:34px;border-radius:50%;color:#fff;border:2px solid rgba(255,255,255,.9);box-shadow:0 3px 12px rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;font-size:.9rem;cursor:pointer;z-index:22;touch-action:manipulation;transition:transform .08s}
+#shot-btn{left:max(178px,calc(env(safe-area-inset-left,0px) + 172px));background:#e0a21a}
+#rot-btn{left:max(220px,calc(env(safe-area-inset-left,0px) + 214px));background:#5b6ee1}
+#shot-btn:active,#rot-btn:active{transform:scale(.93)}
+
+/* ── MINIMAP ── */
+#minimap{position:fixed;top:max(54px,calc(env(safe-area-inset-top,0px)+50px));left:max(10px,env(safe-area-inset-left,0px));width:98px;height:98px;z-index:21;display:none;flex-direction:column;align-items:center;border-radius:4px;overflow:hidden;background:rgba(6,4,2,.6);border:1px solid rgba(180,140,70,.3);backdrop-filter:blur(4px)}
+#minimap canvas{position:static;width:96px!important;height:96px!important;image-rendering:pixelated}
+#minimap-label{position:absolute;bottom:2px;left:0;right:0;text-align:center;font-size:.48rem;letter-spacing:.06em;color:var(--fg2);pointer-events:none}
+#objective-tracker{position:fixed;top:max(158px,calc(env(safe-area-inset-top,0px) + 154px));left:max(10px,env(safe-area-inset-left,0px));display:none;width:min(236px,56vw);padding:7px 9px;background:var(--ui-bg);border:1px solid var(--gold);border-radius:4px;backdrop-filter:blur(5px);z-index:21;font-family:var(--fb);color:var(--fg2);cursor:pointer}
+#ot-title{font-family:var(--fd);font-size:.58rem;letter-spacing:.06em;color:var(--gold-light);margin-bottom:3px}
+#ot-how{font-size:.68rem;line-height:1.35;color:var(--fg);margin-bottom:5px}
+#ot-go{display:flex;align-items:center;gap:6px;font-size:.66rem;color:var(--gold-light);border-top:1px solid var(--ui-border);padding-top:4px}
+#ot-go #objective-direction{font-size:1.05rem;line-height:1}
+#ot-name{flex:1}
+#ot-tap{font-size:.5rem;opacity:.6;margin-top:2px}
+#places-panel{position:fixed;inset:0;z-index:97;display:none;flex-direction:column;align-items:center;background:rgba(6,4,2,.96);padding:max(16px,env(safe-area-inset-top,0px)) 14px max(16px,env(safe-area-inset-bottom,0px));overflow-y:auto}
+#places-title{font-family:var(--fd);font-size:.95rem;color:var(--gold-light);letter-spacing:.1em;margin-bottom:4px}
+#places-sub{font-family:var(--fb);font-size:.7rem;color:var(--fg2);margin-bottom:10px;text-align:center;max-width:420px}
+.place-card{width:100%;max-width:440px;display:flex;align-items:center;gap:10px;padding:9px 11px;margin-bottom:7px;background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:4px;font-family:var(--fb);cursor:pointer}
+.place-card.sel{border-color:var(--gold);background:rgba(201,147,58,.14)}
+.place-ic{font-size:1.3rem;width:30px;text-align:center}
+.place-nm{font-size:.82rem;color:var(--fg)}
+.place-ds{font-size:.64rem;color:var(--fg2);line-height:1.3}
+.place-dist{margin-left:auto;font-size:.7rem;color:var(--gold-light);white-space:nowrap;text-align:right}
+.place-btn2{font-family:var(--fd);font-size:.6rem;letter-spacing:.08em;padding:9px 16px;margin:6px 4px;background:rgba(201,147,58,.15);border:1px solid var(--gold);color:var(--gold-light);border-radius:3px}
+.mission-how{font-family:var(--fb);font-size:.66rem;color:var(--fg);line-height:1.4;margin:4px 0 2px;padding:5px 7px;border-left:2px solid var(--gold);background:rgba(201,147,58,.08)}
+#objective-direction{font-family:var(--fd);font-size:.9rem;color:var(--gold-light);width:16px;text-align:center}
+#objective-distance{color:var(--fg);font-variant-numeric:tabular-nums}
+
+/* ── CROSSHAIR ── */
+#xhair{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:18px;height:18px;pointer-events:none;z-index:20;opacity:.75;display:none}
+#xhair::before,#xhair::after{content:'';position:absolute;background:rgba(245,232,200,.9)}
+#xhair::before{width:2px;height:100%;left:50%;transform:translateX(-50%)}
+#xhair::after{height:2px;width:100%;top:50%;transform:translateY(-50%)}
+
+/* ── HOTBAR ── */
+#hotbar{position:fixed;bottom:max(4px,env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);display:none;flex-direction:column;align-items:center;gap:3px;z-index:20;max-width:calc(100vw - 180px)}
+#hb-tabs{display:flex;gap:3px;background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:4px 4px 0 0;padding:3px 5px 0;backdrop-filter:blur(8px)}
+.hb-tab{font-family:var(--fb);font-size:.55rem;letter-spacing:.07em;color:var(--fg2);padding:4px 9px;border-radius:3px 3px 0 0;cursor:pointer;border:1px solid transparent;border-bottom:none;transition:all .15s;white-space:nowrap}
+.hb-tab.active{color:var(--gold-light);border-color:var(--ui-border);background:rgba(180,140,70,.12)}
+#hb-slots{display:flex;gap:4px;background:var(--ui-bg);border:1px solid var(--ui-border);border-top:none;border-radius:0 0 4px 4px;padding:5px 7px;backdrop-filter:blur(8px);overflow-x:auto;scrollbar-width:none;max-width:calc(100vw - 16px)}
+#hb-slots::-webkit-scrollbar{display:none}
+.hb-slot{width:42px;height:42px;flex-shrink:0;border:1.5px solid var(--ui-border);border-radius:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;transition:border-color .15s,background .15s;font-size:.38rem;letter-spacing:.05em;color:var(--fg2);text-transform:uppercase;padding:3px}
+.hb-slot canvas{position:static;width:24px!important;height:24px!important;border-radius:2px}
+.hb-slot.active{border-color:var(--gold-light);background:rgba(180,140,70,.15);color:var(--gold-light)}
+
+/* ── JUMP BTN ── */
+#jump-btn{position:fixed;bottom:max(20px,env(safe-area-inset-bottom,0px));right:max(20px,env(safe-area-inset-right,0px));width:72px;height:72px;border-radius:50%;background:rgba(120,200,80,.22);border:2.5px solid rgba(120,200,80,.55);color:#90ee60;font-size:.65rem;letter-spacing:.04em;display:none;align-items:center;justify-content:center;cursor:pointer;z-index:25;backdrop-filter:blur(4px);transition:background .1s;font-family:var(--fd)}
+#jump-btn:active{background:rgba(180,140,70,.38)}
+
+/* ── D-PAD CRUCE ── */
+#dpad{position:fixed;bottom:max(16px,env(safe-area-inset-bottom,0px));left:max(16px,env(safe-area-inset-left,0px));width:150px;height:150px;z-index:25;display:none;pointer-events:none}
+.dp-btn{position:absolute;width:48px;height:48px;background:rgba(255,255,255,.15);border:2px solid rgba(255,255,255,.35);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;color:rgba(255,255,255,.8);pointer-events:auto;touch-action:none;transition:background .08s;-webkit-tap-highlight-color:transparent}
+.dp-btn:active,.dp-btn.pressed{background:rgba(255,255,255,.38)}
+#dp-up{top:0;left:50%;transform:translateX(-50%)}
+#dp-down{bottom:0;left:50%;transform:translateX(-50%)}
+#dp-left{left:0;top:50%;transform:translateY(-50%)}
+#dp-right{right:0;top:50%;transform:translateY(-50%)}
+/* centru discret */
+#dp-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:46px;height:46px;background:rgba(180,140,70,.06);border:1px solid rgba(180,140,70,.2);border-radius:6px;pointer-events:none}
+
+/* ── JOY (ascuns, ținut pentru compatibilitate) ── */
+#joy-wrap{position:fixed;bottom:max(18px,env(safe-area-inset-bottom,0px));left:max(18px,env(safe-area-inset-left,0px));width:128px;height:128px;display:none;z-index:25;touch-action:none;-webkit-tap-highlight-color:transparent}
+#joy-base{position:absolute;inset:0;border-radius:50%;background:rgba(10,7,3,.38);border:2px solid rgba(245,232,200,.28);box-shadow:inset 0 0 18px rgba(0,0,0,.35);}
+#joy-thumb{position:absolute;width:52px;height:52px;border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(245,232,200,.28);border:2px solid rgba(245,232,200,.6);box-shadow:0 2px 8px rgba(0,0,0,.35);pointer-events:none}
+
+/* ── CRAFTING PANEL ── */
+#craft-panel{
+  position:fixed;inset:0;z-index:95;
+  display:none;flex-direction:column;align-items:center;justify-content:center;
+  background:rgba(6,4,2,.92);backdrop-filter:blur(8px);
+  padding:max(20px,env(safe-area-inset-top,0px)) 20px max(20px,env(safe-area-inset-bottom,0px));
+  gap:0;
+}
+#craft-title{font-size:clamp(1rem,3.5vw,1.4rem);letter-spacing:.16em;color:var(--gold-light);margin-bottom:6px}
+#craft-sub{font-family:var(--fb);font-style:italic;font-size:.72rem;color:var(--fg2);letter-spacing:.05em;margin-bottom:20px}
+#craft-recipes{display:flex;flex-direction:column;gap:14px;width:100%;max-width:380px;margin-bottom:20px}
+.craft-recipe{display:flex;align-items:center;gap:12px;background:rgba(180,140,70,.07);border:1px solid var(--ui-border);border-radius:4px;padding:10px 14px;cursor:pointer;transition:border-color .2s,background .2s}
+.craft-recipe:hover,.craft-recipe:active{border-color:var(--gold);background:rgba(180,140,70,.16)}
+.craft-recipe-icon{font-size:1.6rem;width:36px;text-align:center}
+.craft-recipe-info{flex:1}
+.craft-recipe-name{font-size:.82rem;letter-spacing:.1em;color:var(--gold-light);margin-bottom:3px}
+.craft-recipe-req{font-family:var(--fb);font-size:.65rem;color:var(--fg2)}
+.craft-recipe-count{font-size:.75rem;color:var(--gold);letter-spacing:.05em;font-family:var(--fb)}
+.craft-recipe.can-craft{border-color:rgba(180,140,70,.5)}
+.craft-recipe.cannot-craft{opacity:.45;cursor:default}
+#craft-inv{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:18px;max-width:380px}
+.inv-item{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:.52rem;color:var(--fg2);letter-spacing:.04em}
+.inv-item span{font-size:.8rem;font-weight:600;color:var(--gold)}
+#btn-craft-close{font-family:var(--fd);font-size:.78rem;letter-spacing:.14em;color:var(--fg2);background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:3px;padding:10px 28px;cursor:pointer;text-transform:uppercase;transition:border-color .2s,color .2s}
+#btn-craft-close:hover{border-color:var(--gold);color:var(--gold)}
+
+/* ── CRAFT BTN ── */
+#craft-btn{position:fixed;bottom:max(104px,calc(env(safe-area-inset-bottom,0px) + 90px));right:max(20px,calc(env(safe-area-inset-right,0px) + 8px));width:58px;height:58px;border-radius:50%;background:rgba(180,140,70,.18);border:1.5px solid rgba(180,140,70,.45);color:var(--gold);font-size:1rem;display:none;align-items:center;justify-content:center;cursor:pointer;z-index:24;backdrop-filter:blur(4px);transition:background .1s}
+#craft-btn:active{background:rgba(180,140,70,.38)}
+
+/* ── ANIMAȚII BLOC ── */
+@keyframes blkPlace{0%{transform:scale(.1)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes blkBreak{0%{transform:scale(1);opacity:1}100%{transform:scale(1.6);opacity:0}}
+.anim-place{animation:blkPlace .18s ease-out forwards}
+.anim-break{animation:blkBreak .14s ease-in forwards}
+
+/* ── ACTION HINT ── */
+#action-hint{position:fixed;top:max(52px,calc(env(safe-area-inset-top,0px)+44px));left:50%;transform:translateX(-50%);font-size:.62rem;letter-spacing:.08em;color:var(--fg2);pointer-events:none;z-index:20;background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:2px;padding:3px 10px;backdrop-filter:blur(6px);opacity:0;transition:opacity .3s;display:none}
+#action-hint.show{opacity:1}
+
+/* ── BELL ── */
+#bell-btn{position:fixed;bottom:max(104px,calc(env(safe-area-inset-bottom,0px) + 90px));right:max(100px,calc(env(safe-area-inset-right,0px) + 88px));width:58px;height:58px;border-radius:50%;background:rgba(180,140,70,.18);border:1.5px solid rgba(180,140,70,.45);color:var(--gold);font-size:1.2rem;display:none;align-items:center;justify-content:center;cursor:pointer;z-index:24;backdrop-filter:blur(4px);transition:background .15s}
+#bell-btn:active{background:rgba(180,140,70,.25)}
+#look-zone{position:fixed;top:0;left:170px;right:0;bottom:0;z-index:10;touch-action:none;display:none}
+#keys-hint{position:fixed;bottom:max(14px,calc(env(safe-area-inset-bottom,0px)+8px));right:max(14px,env(safe-area-inset-right,0px));background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:3px;padding:7px 12px;font-size:.58rem;letter-spacing:.05em;color:var(--fg2);line-height:1.9;backdrop-filter:blur(6px);z-index:20;pointer-events:none;display:none}
+
+/* ── MISIUNI PANEL ── */
+#missions-btn{position:fixed;top:max(10px,env(safe-area-inset-top,0px));left:max(10px,env(safe-area-inset-left,0px));width:34px;height:34px;border-radius:50%;background:var(--ui-bg);border:1.5px solid var(--ui-border);color:var(--gold);font-size:.95rem;display:none;align-items:center;justify-content:center;cursor:pointer;z-index:30;backdrop-filter:blur(8px);transition:background .15s}
+#missions-btn:active{background:rgba(180,140,70,.25)}
+#missions-badge{position:absolute;top:-4px;right:-4px;width:16px;height:16px;border-radius:50%;background:#c0392b;color:#fff;font-size:.55rem;display:none;align-items:center;justify-content:center;font-family:var(--fb)}
+#missions-panel{position:fixed;inset:0;z-index:96;display:none;flex-direction:column;align-items:center;background:rgba(6,4,2,.95);backdrop-filter:blur(10px);padding:max(20px,env(safe-area-inset-top,0px)) 16px max(20px,env(safe-area-inset-bottom,0px));overflow-y:auto}
+#missions-title{font-size:clamp(1rem,3.5vw,1.35rem);letter-spacing:.18em;color:var(--gold-light);margin-bottom:4px;text-align:center}
+#missions-subtitle{font-family:var(--fb);font-style:italic;font-size:.72rem;color:var(--fg2);letter-spacing:.05em;margin-bottom:16px;text-align:center}
+#missions-progress-bar{width:100%;max-width:400px;height:6px;background:rgba(180,140,70,.15);border-radius:3px;margin-bottom:18px;overflow:hidden}
+#missions-progress-fill{height:100%;background:linear-gradient(90deg,#b8860b,#ffd060);border-radius:3px;transition:width .5s ease}
+#missions-list{display:flex;flex-direction:column;gap:10px;width:100%;max-width:420px;margin-bottom:18px}
+.mission-card{background:rgba(180,140,70,.06);border:1px solid var(--ui-border);border-radius:5px;padding:12px 14px;cursor:pointer;transition:border-color .2s,background .2s}
+.mission-card.active{border-color:rgba(180,140,70,.5);background:rgba(180,140,70,.1)}
+.mission-card.completed{border-color:rgba(80,160,80,.5);background:rgba(40,100,40,.1);opacity:.75}
+.mission-card.locked{opacity:.35;cursor:default}
+.mission-card-header{display:flex;align-items:center;gap:10px;margin-bottom:5px}
+.mission-icon{font-size:1.4rem;width:32px;text-align:center;flex-shrink:0}
+.mission-name{font-size:.82rem;letter-spacing:.1em;color:var(--gold-light);flex:1}
+.mission-trad{font-family:var(--fb);font-size:.58rem;letter-spacing:.06em;padding:2px 6px;border-radius:2px;flex-shrink:0}
+.mission-trad.biz{background:rgba(100,60,160,.3);color:#c0a0ff;border:1px solid rgba(140,80,220,.3)}
+.mission-trad.cat{background:rgba(200,160,40,.2);color:#f0c040;border:1px solid rgba(200,160,40,.3)}
+.mission-trad.com{background:rgba(40,120,80,.2);color:#80e0a0;border:1px solid rgba(40,160,80,.3)}
+.mission-desc{font-family:var(--fb);font-size:.65rem;color:var(--fg2);line-height:1.5;margin-bottom:6px}
+.mission-progress{font-family:var(--fb);font-size:.62rem;color:var(--fg2)}
+.mission-progress-track{height:4px;background:rgba(180,140,70,.15);border-radius:2px;margin-top:4px;overflow:hidden}
+.mission-progress-fill{height:100%;background:var(--gold);border-radius:2px;transition:width .4s ease}
+.mission-reward{display:flex;align-items:center;gap:5px;font-family:var(--fb);font-size:.6rem;color:var(--gold);margin-top:6px}
+.mission-status-icon{font-size:.9rem}
+#missions-close{font-family:var(--fd);font-size:.78rem;letter-spacing:.14em;color:var(--fg2);background:var(--ui-bg);border:1px solid var(--ui-border);border-radius:3px;padding:10px 28px;cursor:pointer;text-transform:uppercase;transition:border-color .2s,color .2s}
+#missions-close:hover{border-color:var(--gold);color:var(--gold)}
+
+/* ── TOAST NOTIFICARE ── */
+#toast{position:fixed;top:max(70px,calc(env(safe-area-inset-top,0px)+60px));left:50%;transform:translateX(-50%);background:rgba(10,7,3,.92);border:1px solid var(--gold);border-radius:4px;padding:10px 18px;font-family:var(--fb);font-size:.72rem;color:var(--gold-light);letter-spacing:.06em;z-index:200;pointer-events:none;opacity:0;transition:opacity .3s;white-space:nowrap;backdrop-filter:blur(8px);text-align:center;max-width:calc(100vw - 32px);white-space:normal}
+#toast.show{opacity:1}
+
+/* ── XP Bar ── */
+#xp-wrap{position:fixed;bottom:max(176px,calc(env(safe-area-inset-bottom,0px)+160px));left:50%;transform:translateX(-50%);display:none;flex-direction:column;align-items:center;gap:2px;z-index:22;pointer-events:none;max-width:calc(100vw - 200px)}
+#xp-label{font-family:var(--fd);font-size:.52rem;color:var(--gold);letter-spacing:.12em;text-shadow:0 0 8px rgba(200,150,30,.8);white-space:nowrap}
+#xp-bar-bg{width:180px;height:6px;background:rgba(0,0,0,.5);border-radius:3px;border:1px solid rgba(200,150,30,.3);overflow:hidden}
+#xp-bar-fill{height:100%;width:0%;background:linear-gradient(90deg,#b8860b,#ffd700,#b8860b);border-radius:3px;transition:width .4s ease;box-shadow:0 0 6px rgba(255,215,0,.6)}
+
+/* ── Inventory Grid Panel ── */
+#inv-overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:180;display:none;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
+#inv-panel{background:rgba(20,14,6,.96);border:2px solid var(--gold);border-radius:8px;padding:16px;min-width:280px;max-width:92vw;font-family:var(--fb);color:var(--gold-light)}
+#inv-panel h3{font-family:var(--fd);font-size:.85rem;color:var(--gold);letter-spacing:.14em;margin:0 0 12px;text-align:center;text-transform:uppercase}
+#inv-grid{display:grid;grid-template-columns:repeat(4,58px);gap:6px;justify-content:center;margin-bottom:12px}
+.inv-cell{width:58px;height:58px;background:rgba(255,255,255,.05);border:1.5px solid rgba(200,150,30,.3);border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:1.4rem;cursor:pointer;transition:background .15s,border-color .15s;position:relative}
+.inv-cell:hover,.inv-cell.has-item{border-color:rgba(200,150,30,.7);background:rgba(200,150,30,.1)}
+.inv-cell .qty{position:absolute;bottom:2px;right:4px;font-family:var(--fd);font-size:.6rem;color:#ffd700;line-height:1}
+.inv-cell .lbl{font-size:.48rem;color:rgba(200,180,100,.7);margin-top:1px;line-height:1.1;text-align:center}
+#inv-close{display:block;width:100%;padding:8px;background:rgba(200,150,30,.15);border:1px solid rgba(200,150,30,.4);border-radius:4px;color:var(--gold);font-family:var(--fd);font-size:.7rem;letter-spacing:.1em;cursor:pointer;text-align:center;transition:background .15s}
+#inv-close:hover{background:rgba(200,150,30,.3)}
+#inv-btn{position:fixed;top:max(10px,env(safe-area-inset-top,0px));left:max(136px,calc(env(safe-area-inset-left,0px)+130px));width:34px;height:34px;border-radius:50%;background:rgba(10,7,3,.75);border:1.5px solid rgba(200,150,30,.5);color:rgba(220,180,80,.9);font-size:.95rem;cursor:pointer;display:none;align-items:center;justify-content:center;z-index:40;transition:background .2s}
+
+/* ── Tutorial overlay ── */
+#tutorial-overlay{position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:190;display:none;align-items:center;justify-content:center;flex-direction:column;padding:24px;backdrop-filter:blur(6px)}
+#tutorial-box{background:rgba(20,14,6,.97);border:2px solid var(--gold);border-radius:10px;max-width:340px;width:100%;max-height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:22px;text-align:center}
+@media (max-height:520px){#tutorial-overlay{padding:8px}#tutorial-box{max-width:520px;padding:12px 16px}#tutorial-box h2{margin-bottom:6px}}
+#tutorial-box h2{font-family:var(--fd);font-size:.9rem;color:var(--gold);letter-spacing:.14em;margin:0 0 14px;text-transform:uppercase}
+.tut-step{display:flex;align-items:center;gap:10px;margin-bottom:10px;text-align:left}
+.tut-icon{font-size:1.5rem;width:36px;text-align:center;flex-shrink:0}
+.tut-text{font-family:var(--fb);font-size:.72rem;color:rgba(220,200,160,.9);line-height:1.4}
+#tutorial-close{margin-top:16px;padding:10px 24px;background:rgba(200,150,30,.2);border:1.5px solid var(--gold);border-radius:5px;color:var(--gold);font-family:var(--fd);font-size:.72rem;letter-spacing:.1em;cursor:pointer;transition:background .2s}
+#tutorial-close:hover{background:rgba(200,150,30,.4)}
+
+/* ── FINAL DE PELERINAJ ── */
+#ending-overlay{position:fixed;inset:0;z-index:230;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(4,8,7,.88);backdrop-filter:blur(10px)}
+#ending-panel{width:min(460px,calc(100vw - 32px));padding:30px 24px;text-align:center;background:rgba(14,19,14,.97);border:1px solid rgba(210,180,100,.65);box-shadow:0 0 60px rgba(180,140,50,.16)}
+#ending-mark{font-size:2.8rem;color:var(--gold-light);line-height:1;margin-bottom:16px;text-shadow:0 0 24px rgba(230,190,90,.55)}
+#ending-eyebrow{font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--fg2);margin-bottom:8px}
+#ending-title{font-size:clamp(1.25rem,5vw,1.8rem);font-weight:400;color:var(--gold-light);margin-bottom:12px}
+#ending-copy{font-family:var(--fb);font-size:1rem;line-height:1.55;color:var(--fg);margin:0 auto 18px;max-width:34ch}
+#ending-world{color:var(--gold-light)}
+#ending-stats{font-family:var(--fb);font-size:.72rem;color:var(--fg2);margin-bottom:22px}
+#ending-close{font-family:var(--fd);font-size:.75rem;letter-spacing:.1em;color:var(--bg);background:linear-gradient(135deg,#c9933a,#e8b95a);border:0;border-radius:3px;padding:12px 22px;cursor:pointer}
+#ending-close:hover{filter:brightness(1.08)}
+
+/* ── Sparkle particles ── */
+.sparkle-particle{position:fixed;pointer-events:none;z-index:300;border-radius:50%;animation:sparkleFade .8s ease-out forwards}
+@keyframes sparkleFade{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--tx),var(--ty)) scale(0)}}
+
+/* ── START SCREEN ANIMAT E15 ── */
+#start-cross{
+  font-size:clamp(3rem,12vw,5.5rem);
+  color:var(--gold-light);
+  animation:crossGlow 3s ease-in-out infinite,crossFloat 6s ease-in-out infinite;
+  display:block;margin-bottom:8px;
+}
+@keyframes crossGlow{
+  0%,100%{filter:drop-shadow(0 0 14px rgba(200,160,50,.6))}
+  50%{filter:drop-shadow(0 0 32px rgba(255,220,80,1)) drop-shadow(0 0 60px rgba(200,150,40,.4))}
+}
+@keyframes crossFloat{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-8px)}
+}
+#screen-start{background:radial-gradient(ellipse at 50% 30%,rgba(80,50,10,.55) 0%,rgba(6,4,2,.98) 70%)}
+#start-title{
+  font-size:clamp(1.4rem,5vw,2.4rem);letter-spacing:.22em;
+  background:linear-gradient(135deg,#c9933a,#ffd060,#c9933a);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  animation:shimmer 4s linear infinite;background-size:200% auto;
+}
+@keyframes shimmer{to{background-position:200% center}}
+
+/* ── AMBIENT ORB ── */
+#ambient-orb{position:fixed;top:max(10px,env(safe-area-inset-top,0px));left:max(94px,calc(env(safe-area-inset-left,0px)+90px));width:34px;height:34px;border-radius:50%;background:var(--ui-bg);border:1px solid var(--ui-border);color:var(--fg2);font-size:.8rem;display:none;align-items:center;justify-content:center;cursor:pointer;z-index:20;backdrop-filter:blur(6px);transition:background .15s,border-color .2s}
+#ambient-orb:active{background:rgba(180,140,70,.25)}
+
+/* ── ATTACK (DIG) BTN — Minecraft style jos-dreapta ── */
+#attack-btn{position:fixed;bottom:max(104px,calc(env(safe-area-inset-bottom,0px) + 90px));right:max(20px,calc(env(safe-area-inset-right,0px) + 8px));width:64px;height:64px;border-radius:50%;background:rgba(200,80,60,.2);border:2.5px solid rgba(220,100,80,.5);color:rgba(255,160,140,.9);font-size:1.3rem;display:none;align-items:center;justify-content:center;cursor:pointer;z-index:24;backdrop-filter:blur(4px);transition:background .1s;-webkit-tap-highlight-color:transparent}
+#attack-btn:active{background:rgba(200,80,60,.5)}
+#attack-label{position:fixed;bottom:max(172px,calc(env(safe-area-inset-bottom,0px) + 158px));right:max(24px,calc(env(safe-area-inset-right,0px) + 12px));font-family:var(--fb);font-size:.45rem;letter-spacing:.07em;color:rgba(245,232,200,.4);display:none;pointer-events:none;white-space:nowrap}
+
+/* ── PLACE BTN — Minecraft style sus de jump ── */
+#place-btn{position:fixed;bottom:max(104px,calc(env(safe-area-inset-bottom,0px) + 90px));right:max(92px,calc(env(safe-area-inset-right,0px) + 80px));width:64px;height:64px;border-radius:50%;background:rgba(80,160,80,.2);border:2.5px solid rgba(100,180,100,.5);color:rgba(140,230,140,.9);font-size:1.3rem;display:none;align-items:center;justify-content:center;cursor:pointer;z-index:24;backdrop-filter:blur(4px);transition:background .1s;-webkit-tap-highlight-color:transparent}
+#place-btn:active{background:rgba(80,160,80,.5)}
+#place-label{position:fixed;bottom:max(172px,calc(env(safe-area-inset-bottom,0px) + 158px));right:max(96px,calc(env(safe-area-inset-right,0px) + 84px));font-family:var(--fb);font-size:.45rem;letter-spacing:.07em;color:rgba(245,232,200,.4);display:none;pointer-events:none;white-space:nowrap}
+
+#undo-btn{right:max(102px,calc(env(safe-area-inset-right,0px) + 90px));bottom:max(196px,calc(env(safe-area-inset-bottom,0px) + 182px));width:44px;height:44px;font-size:1.25rem}
+
+/* ── JUMP BTN redesign — mai mare și mai vizibil ── */
+#jump-btn{border-color:rgba(255,255,255,.45)!important;background:rgba(255,255,255,.12)!important;color:rgba(255,255,255,.85)!important}
+#jump-btn:active{background:rgba(255,255,255,.3)!important}
+
+/* ── DP CENTER ── */
+#dp-center{background:rgba(255,255,255,.05)!important;border-color:rgba(255,255,255,.15)!important}
+.mobile-mode-btn{position:fixed;width:48px;height:48px;border-radius:50%;display:none;align-items:center;justify-content:center;z-index:25;background:var(--ui-bg);border:1.5px solid var(--ui-border);color:var(--fg2);font-size:1.1rem;touch-action:none;-webkit-tap-highlight-color:transparent}
+.mobile-mode-btn.active{color:var(--gold-light);border-color:var(--gold);background:rgba(180,140,70,.28)}
+#sprint-btn{right:max(104px,calc(env(safe-area-inset-right,0px) + 92px));bottom:max(22px,calc(env(safe-area-inset-bottom,0px) + 10px))}
+#sneak-btn{right:max(160px,calc(env(safe-area-inset-right,0px) + 148px));bottom:max(22px,calc(env(safe-area-inset-bottom,0px) + 10px))}
+#fly-btn{right:max(216px,calc(env(safe-area-inset-right,0px) + 204px));bottom:max(22px,calc(env(safe-area-inset-bottom,0px) + 10px))}
+@media (max-width:700px){
+  #hotbar{bottom:max(172px,calc(env(safe-area-inset-bottom,0px) + 158px));max-width:calc(100vw - 16px)}
+  #xp-wrap{bottom:max(252px,calc(env(safe-area-inset-bottom,0px) + 238px))}
+  #craft-btn{right:max(164px,calc(env(safe-area-inset-right,0px) + 152px))}
+  #bell-btn{top:max(52px,calc(env(safe-area-inset-top,0px) + 48px));right:max(10px,env(safe-area-inset-right,0px));bottom:auto}
+}
+@media (max-height:520px) and (orientation:landscape){
+  #joy-wrap{width:96px;height:96px;bottom:max(8px,env(safe-area-inset-bottom,0px))}
+  #joy-thumb{width:42px;height:42px}
+  #hotbar{bottom:max(8px,env(safe-area-inset-bottom,0px));max-width:calc(100vw - 250px)}
+  #xp-wrap{bottom:max(86px,calc(env(safe-area-inset-bottom,0px) + 78px))}
+  #attack-btn,#place-btn,#craft-btn{width:52px;height:52px;bottom:max(72px,calc(env(safe-area-inset-bottom,0px) + 64px))}
+  #place-btn{right:max(78px,calc(env(safe-area-inset-right,0px) + 70px))}
+  #undo-btn{right:max(82px,calc(env(safe-area-inset-right,0px) + 74px));bottom:max(134px,calc(env(safe-area-inset-bottom,0px) + 126px));width:40px;height:40px}
+  #craft-btn{right:max(136px,calc(env(safe-area-inset-right,0px) + 128px))}
+  #jump-btn{width:58px;height:58px;bottom:max(8px,env(safe-area-inset-bottom,0px))}
+  #sprint-btn,#sneak-btn,#fly-btn{width:40px;height:40px;bottom:max(10px,env(safe-area-inset-bottom,0px))}
+  #sprint-btn{right:max(84px,calc(env(safe-area-inset-right,0px) + 76px))}
+  #sneak-btn{right:max(130px,calc(env(safe-area-inset-right,0px) + 122px))}
+  #fly-btn{right:max(176px,calc(env(safe-area-inset-right,0px) + 168px))}
+}
+
+/* ── ONLINE / ÎNSCRIERE ── */
+input{user-select:text;-webkit-user-select:text}
+#screen-start{overflow-y:auto;justify-content:safe center}
+#player-name-wrap{display:flex;flex-direction:column;align-items:center;gap:6px;margin-bottom:18px;width:100%}
+.net-label{font-size:.62rem;letter-spacing:.12em;color:var(--fg2);text-transform:uppercase}
+.net-input{font-family:var(--fb);font-style:italic;font-size:.95rem;letter-spacing:.06em;background:rgba(255,255,255,.05);border:1px solid var(--ui-border);border-radius:3px;color:var(--gold-light);padding:8px 16px;text-align:center;width:min(260px,80vw);outline:none;transition:border-color .2s}
+.net-input:focus{border-color:var(--gold)}
+.net-input::placeholder{color:rgba(180,140,70,.3)}
+#net-wrap{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;margin-top:10px;padding-top:14px;border-top:1px solid var(--ui-border);max-width:340px}
+.net-row{display:flex;gap:8px;align-items:center;justify-content:center}
+.net-btn{font-family:var(--fd);font-size:.72rem;letter-spacing:.12em;color:var(--gold-light);background:transparent;border:1px solid var(--gold);border-radius:3px;padding:10px 16px;cursor:pointer;text-transform:uppercase;transition:background .15s}
+.net-btn:hover{background:rgba(180,140,70,.18)}
+#screen-start{overflow-y:auto;justify-content:safe center}
+#cloud-wrap{display:none;flex-direction:column;align-items:center;gap:6px;margin-bottom:6px}
+#btn-cloud{background:linear-gradient(135deg,#2a6b3a,#1d4d2b);border:1px solid #7ee08a;color:#eaffea;margin-bottom:4px}
+#cloud-hint{font-size:.72rem;color:var(--fg2);max-width:300px;line-height:1.35;font-family:var(--fb)}
+#cloud-panel{position:fixed;inset:0;z-index:130;display:none;align-items:center;justify-content:center;background:rgba(4,3,1,.86);backdrop-filter:blur(6px);padding:max(10px,env(safe-area-inset-top,0px)) max(10px,env(safe-area-inset-right,0px)) max(10px,env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px))}
+.cp-box{width:min(560px,100%);max-height:100%;display:flex;flex-direction:column;background:var(--ui-bg);border:1px solid var(--gold);border-radius:6px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+.cp-head{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--ui-border);font-family:var(--fd);letter-spacing:.12em;font-size:.85rem;color:var(--gold-light);text-transform:uppercase}
+.cp-head button{background:transparent;border:0;color:var(--fg2);font-size:1.2rem;cursor:pointer;padding:2px 8px}
+#cp-who{padding:6px 14px 0;font-family:var(--fb);font-size:.72rem;color:var(--fg2)}
+.cp-tabs{display:flex;gap:6px;padding:8px 12px}
+.cp-tabs button{flex:1;font-family:var(--fd);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;padding:9px 4px;background:transparent;border:1px solid var(--ui-border);border-radius:3px;color:var(--fg2);cursor:pointer}
+.cp-tabs button.on{border-color:var(--gold);color:var(--gold-light);background:rgba(201,147,58,.14)}
+#cp-body{padding:4px 12px 10px;overflow-y:auto;-webkit-overflow-scrolling:touch;min-height:120px;font-family:var(--fb);color:var(--fg);font-size:.82rem;line-height:1.4}
+#cp-body p{margin:6px 0;color:var(--fg2)}
+.cp-item{display:flex;align-items:center;gap:8px;padding:9px 10px;margin:6px 0;background:rgba(255,255,255,.04);border:1px solid var(--ui-border);border-radius:4px}
+.cp-item .nm{flex:1;min-width:0}
+.cp-item .nm b{display:block;color:var(--gold-light);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cp-item .nm small{color:var(--fg2);font-size:.68rem}
+.cp-b{font-family:var(--fd);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;padding:8px 11px;border-radius:3px;border:1px solid var(--gold);background:rgba(201,147,58,.12);color:var(--gold-light);cursor:pointer;white-space:nowrap}
+.cp-b.go{background:#2a6b3a;border-color:#7ee08a;color:#eaffea}
+.cp-b.sm{padding:6px 8px;font-size:.58rem;border-color:var(--ui-border);color:var(--fg2)}
+.cp-b[disabled]{opacity:.45}
+.cp-row{display:flex;gap:6px;margin:8px 0}
+.cp-row input{flex:1;min-width:0;font-family:var(--fb);font-size:.9rem;background:rgba(255,255,255,.05);border:1px solid var(--ui-border);border-radius:3px;color:var(--gold-light);padding:8px 10px}
+#cp-msg{min-height:1.2em;padding:0 14px 10px;font-size:.74rem;color:#9fe8a8;font-family:var(--fb)}
+#cp-msg.err{color:#ff9a8a}
+.net-btn:disabled{opacity:.4;cursor:default}
+#room-code-input{width:120px;text-transform:uppercase;letter-spacing:.3em;font-style:normal}
+#net-status{font-family:var(--fb);font-style:italic;font-size:.78rem;color:var(--fg2);min-height:1.2em;max-width:320px;text-align:center}
+#net-status.err{color:#e8806e}
+@media (max-height:520px) and (orientation:landscape){
+  #start-cross{font-size:2rem!important;margin-bottom:0!important}
+  #start-sub{margin-bottom:10px!important}
+  .sdiv{margin-bottom:12px!important}
+  #start-trad{margin-top:10px!important}
+}
+
+/* ══ v2.1 — TEMĂ COLORATĂ, CONTRAST MARE, BUTOANE MAI BUNE ══ */
+:root{--bg:#0b1226;--fg:#ffffff;--fg2:#e3eeff;--gold:#ffc83d;--gold-light:#ffe27a;--ui-bg:rgba(16,28,58,.92);--ui-border:rgba(140,200,255,.65)}
+#screen-start,#screen-loading{background:radial-gradient(ellipse at 50% 25%,#3b2a8a 0%,#14224d 55%,#0a1226 100%)!important}
+#screen-pause,#craft-panel,#missions-panel,#places-panel,#ending-overlay{background:linear-gradient(160deg,rgba(14,26,62,.97),rgba(40,24,86,.97))!important}
+#inv-panel,#tutorial-box,#ending-panel{background:linear-gradient(160deg,#14224d,#2a1c5e)!important;border-color:#ffc83d!important;color:#fff!important}
+#hud{color:#fff;text-shadow:0 1px 4px #000,0 0 8px #000;font-size:.6rem}
+#xp-label{color:#ffe27a;text-shadow:0 1px 4px #000,0 0 6px #000}
+#action-hint,#toast{background:rgba(16,28,58,.95);color:#fff;border-color:#ffc83d;font-size:.78rem}
+.pstat-label{color:#cfe0ff}.pstat-val{color:#ffe27a}#pause-stats{color:#fff}
+#craft-sub,#missions-subtitle,#places-sub{color:#e3eeff}
+.pause-btn{background:linear-gradient(180deg,#2c4a9a,#1c2f6e);border-color:#8fc4ff;color:#fff;font-size:.82rem;padding:13px 30px}
+.pause-btn:active{transform:scale(.97);background:#3b5fc0}
+.start-btn{color:#fff}
+/* Misiuni / locuri */
+.mission-card{background:rgba(255,255,255,.07);border-color:rgba(140,200,255,.5)}
+.mission-card.active{border-color:#ffc83d;background:rgba(255,200,61,.14);box-shadow:0 0 12px rgba(255,200,61,.25)}
+.mission-card.completed{border-color:#35d07f;background:rgba(53,208,127,.15);opacity:.92}
+.mission-name{color:#fff}.mission-desc{color:#e3eeff;font-size:.72rem}.mission-reward{color:#ffe27a;font-size:.66rem}
+.mission-how{color:#fff;font-size:.72rem;background:rgba(255,200,61,.14)}
+.place-card{background:rgba(255,255,255,.08);border-color:rgba(140,200,255,.55)}
+.place-card:active{transform:scale(.98)}
+.place-nm{color:#fff;font-size:.9rem}.place-ds{color:#dbe8ff;font-size:.7rem}.place-dist{color:#ffe27a}
+/* Card ghid */
+#objective-tracker{background:rgba(16,28,58,.95);border:2px solid #ffc83d;box-shadow:0 2px 14px rgba(0,0,0,.5)}
+#ot-title{color:#ffe27a;font-size:.64rem}#ot-how{color:#fff;font-size:.76rem}
+#ot-go{color:#7fe3ff;font-size:.72rem;border-top-color:rgba(140,200,255,.5)}#ot-tap{color:#cfe0ff;opacity:.85;font-size:.55rem}
+#minimap{border:2px solid #8fc4ff;background:#0a1226}
+#minimap-label{color:#fff;text-shadow:0 1px 3px #000}
+/* Clopotul scos de lângă butoane (rămâne în meniul Pauză) */
+#bell-btn{display:none!important}
+/* Butoane mari, colorate */
+#attack-btn,#place-btn,#jump-btn,#craft-btn,.mobile-mode-btn,#missions-btn,#save-orb,#music-btn,#weather-orb,#ambient-orb,#inv-btn,#time-orb{color:#fff!important;border:2px solid rgba(255,255,255,.9)!important;box-shadow:0 3px 12px rgba(0,0,0,.55);backdrop-filter:none!important;touch-action:manipulation;transition:transform .08s,filter .08s}
+#attack-btn{background:#f0453a!important}
+#place-btn{background:#1fb96a!important}
+#jump-btn{background:#2f86ff!important}
+#craft-btn{background:#ff962b!important}
+#missions-btn{background:#8a4dff!important}
+#save-orb{background:#16a864!important}
+#music-btn{background:#ee4f9a!important}
+#weather-orb{background:#2aa0ec!important}
+#ambient-orb{background:#10b3a6!important}
+#inv-btn{background:#3f6df0!important}
+#time-orb{background:#43518a!important}
+#sprint-btn{background:#e0a800!important}
+#sneak-btn{background:#8c5ad8!important}
+#fly-btn{background:#12a9c9!important}
+.mobile-mode-btn.active{outline:3px solid #fff;filter:brightness(1.25)}
+#attack-btn:active,#place-btn:active,#jump-btn:active,#craft-btn:active,.mobile-mode-btn:active,#missions-btn:active,#save-orb:active,#music-btn:active,#weather-orb:active,#ambient-orb:active,#inv-btn:active{transform:scale(.9);filter:brightness(1.3)}
+#attack-label,#place-label{color:#fff;font-size:.55rem;text-shadow:0 1px 3px #000,0 0 6px #000}
+#missions-badge{background:#ff3b3b;color:#fff}
+/* Joystick mai vizibil */
+#joy-base{background:rgba(40,80,170,.35);border:3px solid rgba(160,210,255,.8);box-shadow:inset 0 0 18px rgba(0,0,0,.35),0 0 12px rgba(80,160,255,.35)}
+#joy-thumb{background:rgba(255,255,255,.85);border:3px solid #7fc2ff;box-shadow:0 3px 10px rgba(0,0,0,.5)}
+.dp-btn{background:rgba(60,120,230,.55);border-color:#fff;color:#fff}
+/* Bara de blocuri: mare și clară */
+#hb-tabs{background:rgba(16,28,58,.95);border-color:#8fc4ff}
+.hb-tab{color:#fff;font-size:.66rem;padding:7px 12px;touch-action:manipulation}
+.hb-tab.active{background:#ffc83d;color:#1a1200;font-weight:bold;border-color:#ffc83d}
+#hb-slots{background:rgba(16,28,58,.92);border:1px solid #8fc4ff;border-radius:0 0 6px 6px;padding:4px;gap:4px}
+.hb-slot{width:50px;height:50px;color:#fff;font-size:.45rem;border:2px solid rgba(255,255,255,.4);background:rgba(255,255,255,.1);touch-action:manipulation}
+.hb-slot canvas{width:28px!important;height:28px!important}
+.hb-slot.active{border-color:#ffd24a;background:rgba(255,210,74,.32);color:#fff;transform:translateY(-4px) scale(1.1);box-shadow:0 0 12px rgba(255,210,74,.7)}
+@media (max-height:520px) and (orientation:landscape){.hb-slot{width:44px;height:44px}}
+/* ── STIL MINECRAFT ── */
+#hb-tabs{background:#3a3a3a!important;border:2px solid #000!important;border-radius:0!important}
+.hb-tab{border-radius:0!important;color:#ddd!important}
+#hb-slots{background:#8b8b8b!important;border:3px solid #373737!important;border-top-color:#fff!important;border-left-color:#fff!important;border-radius:0!important;padding:3px!important;gap:0!important}
+.hb-slot{border:2px solid #373737!important;border-radius:0!important;background:#8b8b8b!important;box-shadow:none!important;transform:none!important;color:#fff!important;text-shadow:1px 1px 0 #000}
+.hb-slot canvas{image-rendering:pixelated!important;border-radius:0!important}
+.hb-slot.active{border:3px solid #fff!important;background:#a8a8a8!important;outline:2px solid #000}
+.mobile-mode-btn,#jump-btn{border-radius:6px!important;background:rgba(60,60,60,.55)!important;border:2px solid rgba(255,255,255,.75)!important;color:#fff!important;box-shadow:none!important}
+#jump-btn{width:84px!important;height:84px!important;right:max(24px,env(safe-area-inset-right,0px))!important;bottom:max(26px,env(safe-area-inset-bottom,0px))!important;font-size:1.8rem!important}
+#sprint-btn{right:max(126px,calc(env(safe-area-inset-right,0px) + 114px))!important}
+#sneak-btn{right:max(182px,calc(env(safe-area-inset-right,0px) + 170px))!important}
+#fly-btn{right:max(238px,calc(env(safe-area-inset-right,0px) + 226px))!important}
+#attack-btn,#place-btn,#undo-btn,#attack-label,#place-label{display:none!important}
+
+/* ══ v2.31 — ECRAN CURAT (telefon): doar joystick + zona de privire/salt ══ */
+#weather-orb{display:none!important}
+#ui-toggle{position:fixed;top:max(8px,env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));width:34px;height:34px;border-radius:50%;display:none;align-items:center;justify-content:center;z-index:60;background:rgba(0,0,0,.28);border:1.5px solid rgba(255,255,255,.35);color:#fff;font-size:1rem;line-height:1;opacity:.4;touch-action:manipulation;-webkit-tap-highlight-color:transparent;font-family:var(--fd);padding:0}
+body.clean #ui-toggle{display:flex}
+body.clean.show-all #ui-toggle{opacity:.95;background:#43518a}
+body.clean:not(.show-all) :is(#hud,#xhair,#minimap,#objective-tracker,#xp-wrap,#craft-btn,#bell-btn,#music-btn,#weather-orb,#time-orb,#save-orb,#shot-btn,#rot-btn,#inv-btn,#missions-btn,#ambient-orb,#sprint-btn,#keys-hint,#undo-btn,#look-zone>div){display:none!important}
+body.clean #look-zone{left:0!important}
+/* joystick și buton de salt: mai discrete, ca să se vadă lumea */
+body.clean #joy-wrap{width:116px;height:116px;bottom:max(18px,env(safe-area-inset-bottom,0px));left:max(18px,env(safe-area-inset-left,0px))}
+body.clean #joy-thumb{width:48px;height:48px}
+body.clean #joy-base{background:rgba(255,255,255,.1)!important;border:2px solid rgba(255,255,255,.45)!important;box-shadow:none!important}
+body.clean #joy-thumb{background:rgba(255,255,255,.55)!important;border:2px solid rgba(255,255,255,.85)!important;box-shadow:none!important}
+body.clean #jump-btn{width:68px!important;height:68px!important;border-radius:50%!important;right:max(22px,env(safe-area-inset-right,0px))!important;bottom:max(26px,env(safe-area-inset-bottom,0px))!important;font-size:1.4rem!important;background:rgba(255,255,255,.12)!important;border:2px solid rgba(255,255,255,.5)!important}
+body.clean #jump-btn:active{background:rgba(255,255,255,.35)!important}
+/* landscape: totul mai mic și lipit de margini, ca să rămână cât mai multă lume pe ecran */
+@media (orientation:landscape) and (max-height:520px){
+  body.clean #joy-wrap{width:100px;height:100px;bottom:max(10px,env(safe-area-inset-bottom,0px));left:max(24px,env(safe-area-inset-left,0px))}
+  body.clean #joy-thumb{width:42px;height:42px}
+  body.clean #jump-btn{width:60px!important;height:60px!important;bottom:max(14px,env(safe-area-inset-bottom,0px))!important;right:max(28px,env(safe-area-inset-right,0px))!important}
+}
+
+/* ── v2.34: aranjare ca la jocurile pe telefon: cruce stânga, coloană dreapta, bară jos ── */
+#more-btn{display:none}
+body.clean #joy-wrap{display:none!important}
+body.clean #dpad{display:block!important;width:108px;height:108px;left:max(16px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px))}
+body.clean .dp-btn{width:34px;height:34px;border-radius:6px;font-size:.85rem;background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.5)}
+body.clean #dp-center{display:none}
+body.clean #jump-btn,body.clean #fly-btn,body.clean #sneak-btn{display:flex!important;position:fixed!important;width:38px!important;height:38px!important;border-radius:6px!important;font-size:1rem!important;line-height:1;padding:0;right:max(16px,env(safe-area-inset-right,0px))!important;left:auto!important;top:auto!important;background:rgba(255,255,255,.2)!important;border:2px solid rgba(255,255,255,.55)!important;color:#fff!important}
+body.clean #jump-btn span{display:none}
+body.clean #sneak-btn{bottom:max(14px,env(safe-area-inset-bottom,0px))!important}
+body.clean #fly-btn{bottom:calc(max(14px,env(safe-area-inset-bottom,0px)) + 45px)!important}
+body.clean #jump-btn{bottom:calc(max(14px,env(safe-area-inset-bottom,0px)) + 90px)!important}
+body.clean #fly-btn.active,body.clean #sneak-btn.active{background:rgba(255,200,60,.55)!important}
+body.clean:not(.show-all) #hotbar{display:flex!important;flex-direction:row;align-items:flex-end;gap:2px;bottom:max(4px,env(safe-area-inset-bottom,0px))!important;max-width:calc(100vw - 8px)}
+body.clean:not(.show-all) #hb-tabs{display:none!important}
+body.clean:not(.show-all) #hb-slots{padding:2px!important;border-width:2px!important}
+body.clean:not(.show-all) .hb-slot{width:30px!important;height:30px!important;font-size:0!important;gap:0}
+body.clean:not(.show-all) .hb-slot span{display:none}
+body.clean:not(.show-all) .hb-slot canvas{width:22px!important;height:22px!important}
+body.clean:not(.show-all) #more-btn{display:flex;width:30px;height:30px;align-items:center;justify-content:center;background:rgba(60,140,60,.85);border:2px solid #fff;color:#fff;font-size:.7rem;letter-spacing:1px;padding:0;touch-action:manipulation;font-family:var(--fd)}
+@media (orientation:portrait){body.clean:not(.show-all) #hotbar{bottom:calc(max(14px,env(safe-area-inset-bottom,0px)) + 118px)!important}}
+html,body{height:100dvh}
+canvas#c{height:100dvh}
+</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=EB+Garamond:ital,wght@0,400;0,600;1,400&subset=latin,latin-ext&display=swap">
+
+<canvas id="c"></canvas><div id="vignette"></div>
+
+<div id="screen-loading">
+  <div id="loading-cross">☩</div>
+  <div id="loading-title">Lumea Credinței</div>
+  <div id="loading-msg">Se pregătește lumea...</div>
+  <div id="loading-bar-wrap"><div id="loading-bar"></div></div>
+  <div id="loading-pct">0%</div>
+</div>
+
+<div id="screen-start">
+  <div id="start-cross">☩</div>
+  <h1 id="start-title">Lumea Credinței</h1>
+  <p id="start-sub">Construiește în duhul credinței</p>
+  <div class="sdiv"></div>
+  <div id="world-name-wrap">
+    <div id="world-name-label">Numele lumii tale</div>
+    <input id="world-name-input" type="text" maxlength="32" placeholder="Lumea mea sfântă...">
+  </div>
+  <div id="player-name-wrap">
+    <div class="net-label">Numele tău de jucător</div>
+    <input id="player-name-input" class="net-input" type="text" maxlength="16" placeholder="Pelerin...">
+  </div>
+  <button class="start-btn" id="btn-play">Începe Jocul</button>
+  <button class="start-btn" id="btn-continue">Continuă construcția salvată</button>
+  <div id="cloud-wrap"><div class="net-label">Lumi online · contul tău NIKA</div><button class="start-btn" id="btn-cloud">🌍 Lumea comună și lumile membrilor</button><div id="cloud-hint"></div></div>
+  <div id="net-wrap">
+    <div class="net-label">Joc împreună · online</div>
+    <div class="net-row"><button class="net-btn" id="btn-host">Creează cameră</button></div>
+    <div class="net-row">
+      <input id="room-code-input" class="net-input" type="text" maxlength="5" placeholder="COD" autocomplete="off" autocapitalize="characters">
+      <button class="net-btn" id="btn-join">Intră</button>
+    </div>
+    <div id="net-status"></div>
+  </div>
+  <p id="start-trad">Ortodox · Romano-Catolic · Greco-Catolic</p>
+  <span id="start-ver">v2.5 · imagine stabilă</span>
+</div>
+
+<div id="cloud-panel">
+  <div class="cp-box">
+    <div class="cp-head"><span>🌍 Lumi online · NIKA</span><button id="cp-close" aria-label="Închide">✕</button></div>
+    <div id="cp-who"></div>
+    <div class="cp-tabs"><button data-tab="common">Comună</button><button data-tab="mine">Lumile mele</button><button data-tab="visit">Vizitează</button></div>
+    <div id="cp-body"></div>
+    <div id="cp-msg"></div>
+  </div>
+</div>
+
+<div id="screen-pause">
+  <div id="pause-cross" style="font-size:2rem;margin-bottom:8px;color:var(--gold);animation:glow 3s ease-in-out infinite">☩</div>
+  <div id="pause-title">Pauză</div>
+  <div id="pause-stats">
+    <span class="pstat-label">Nivel</span><span class="pstat-val" id="pst-level">1</span>
+    <span class="pstat-label">XP total</span><span class="pstat-val" id="pst-xp">0</span>
+    <span class="pstat-label">Blocuri plasate</span><span class="pstat-val" id="pst-placed">0</span>
+    <span class="pstat-label">Misiuni complete</span><span class="pstat-val" id="pst-missions">0/16</span>
+    <span class="pstat-label">Timp jucat</span><span class="pstat-val" id="pst-time">0 min</span>
+    <span class="pstat-label">Mod zbor</span><span class="pstat-val" id="pst-fly">Off</span>
+  </div>
+  <button class="pause-btn" id="btn-resume">▶ Continuă</button>
+  <button class="pause-btn" id="btn-places-p">📍 Locuri și ghid</button>
+  <button class="pause-btn" id="btn-howto-p">📖 Cum se joacă</button>
+  <button class="pause-btn" id="btn-save-p">💾 Salvează</button>
+  <button class="pause-btn" id="btn-cloud-p" style="display:none">🌍 Lumi online</button>
+  <button class="pause-btn" id="btn-menu-p" style="display:none">🏠 Meniu principal</button>
+  <button class="pause-btn" id="btn-bell-p">🔔 Sună clopotul</button>
+  <button class="pause-btn" id="btn-copy-room" style="display:none">📋 Cod cameră</button>
+  <button class="pause-btn" id="btn-screenshot">📷 Salvează planșa</button>
+  <button class="pause-btn" id="btn-share-screenshot">📤 Distribuie planșa</button>
+  <button class="pause-btn" id="btn-menu">↩ Meniu principal</button>
+  <button class="pause-btn" id="btn-share-app" style="display:none">📤 Distribuie jocul</button>
+  <button class="pause-btn" id="btn-exit-app" style="display:none">✕ Ieși din joc</button>
+  <div id="pause-coords"></div>
+</div>
+
+<div id="craft-panel">
+  <div id="craft-title">✦ Atelier de Construcție ✦</div>
+  <div id="craft-sub">Materiale în inventar</div>
+  <div id="craft-inv"></div>
+  <div id="craft-recipes"></div>
+  <button id="btn-craft-close">✕ Închide</button>
+</div>
+
+<div id="hud">☩ Lumea Credinței ☩</div>
+<div id="xhair"></div>
+<div id="action-hint"></div>
+<div id="time-orb">☀</div>
+<div id="save-orb" title="Salvează (Ctrl+S)">💾</div>
+<div id="shot-btn" title="Salvează planșa (poză)" aria-label="Salvează planșa">📷</div>
+<div id="rot-btn" title="Rotește ecranul" aria-label="Rotește ecranul">🔄</div>
+
+<div id="minimap"><canvas id="mm"></canvas><div id="minimap-label">Hartă</div></div>
+<div id="objective-tracker" aria-live="polite"><div id="ot-title"></div><div id="ot-how"></div><div id="ot-go"><span id="objective-direction">↘</span><span id="ot-name"></span><span id="objective-distance"></span></div><div id="ot-tap">Atinge pentru lista de locuri</div></div>
+<div id="places-panel"><div id="places-title">📍 Locurile din lume</div><div id="places-sub">Atinge un loc ca să-ți arate săgeata drumul spre el.</div><div id="places-list" style="width:100%;display:flex;flex-direction:column;align-items:center"></div><div><button class="place-btn2" id="places-auto">↺ Urmează misiunea</button><button class="place-btn2" id="places-close">✕ Închide</button></div></div>
+
+<canvas id="rain-canvas"></canvas>
+<div id="lightning-flash"></div>
+<div id="hotbar"><div id="hb-tabs"></div><div id="hb-slots"></div><button id="more-btn" aria-label="Inventar">•••</button></div>
+<div id="joy-wrap" aria-label="Joystick mișcare"><div id="joy-base"></div><div id="joy-thumb"></div></div>
+
+<div id="dpad">
+  <div class="dp-btn" id="dp-up">▲</div>
+  <div class="dp-btn" id="dp-left">◀</div>
+  <div id="dp-center"></div>
+  <div class="dp-btn" id="dp-right">▶</div>
+  <div class="dp-btn" id="dp-down">▼</div>
+</div>
+
+<div id="jump-btn">↑<br><span style="font-size:.5rem;letter-spacing:.04em">SALT</span></div>
+<button id="sprint-btn" class="mobile-mode-btn" title="Alergare rapidă" aria-label="Alergare rapidă" aria-pressed="false">⚡</button>
+<button id="fly-btn" class="mobile-mode-btn" title="Zbor" aria-label="Zbor">✈</button>
+<button id="sneak-btn" class="mobile-mode-btn" title="Aplecare" aria-label="Aplecare" aria-pressed="false">⇩</button>
+
+<div id="attack-btn">⚔</div>
+<div id="attack-label">DISTRUGE</div>
+<div id="place-btn">🧱</div>
+<div id="place-label">PLASEAZĂ</div>
+<button id="undo-btn" class="mobile-mode-btn" title="Anulează ultimul bloc" aria-label="Anulează ultimul bloc">↶</button>
+<div id="look-zone"><div style="position:absolute;bottom:8px;right:8px;font-family:var(--fb);font-size:.5rem;color:rgba(245,232,200,.2);letter-spacing:.08em;pointer-events:none">👁 PRIVIRE</div></div>
+<div id="bell-btn">🔔</div>
+<div id="music-btn">♪</div>
+<div id="craft-btn" title="Atelier (C)">⚒</div>
+<div id="weather-orb" title="Schimbă vremea">☀</div>
+<div id="keys-hint">WASD — mișcare &nbsp;|&nbsp; Space — salt &nbsp;|&nbsp; Ctrl — sprint &nbsp;|&nbsp; Shift — furișare<br>Click stânga ținut — sparge &nbsp;|&nbsp; Click dreapta — plasează<br>1-9 / rotiță — selectează bloc &nbsp;|&nbsp; E — inventar &nbsp;|&nbsp; Esc — pauză<br>Ctrl+S — salvează &nbsp;|&nbsp; Z — anulează bloc &nbsp;|&nbsp; F — zbor &nbsp;|&nbsp; C — atelier &nbsp;|&nbsp; N — misiuni</div>
+<button id="ui-toggle" aria-label="Arată / ascunde butoanele" title="Butoane">☰</button>
+<div id="toast"></div>
+
+<!-- XP Bar -->
+<div id="xp-wrap">
+  <div id="xp-label">Nivel 1 · Ucenic · 0 XP</div>
+  <div id="xp-bar-bg"><div id="xp-bar-fill"></div></div>
+</div>
+
+<!-- Inventory Button -->
+<button id="inv-btn" title="Inventar (E)">🎒</button>
+
+<!-- Inventory Grid Panel -->
+<div id="inv-overlay">
+  <div id="inv-panel">
+    <h3>✦ Inventar ✦</h3>
+    <div id="inv-grid"></div>
+    <button id="inv-close">Închide</button>
+  </div>
+</div>
+
+<!-- Tutorial Overlay -->
+<div id="tutorial-overlay">
+  <div id="tutorial-box">
+    <h2>☩ Lumea Credinței ☩</h2>
+    <div class="tut-step"><div class="tut-icon">🕹️</div><div class="tut-text"><b>Mers:</b> săgețile din stânga jos (PC: WASD)</div></div>
+    <div class="tut-step"><div class="tut-icon">👆</div><div class="tut-text"><b>Privire:</b> glisează cu degetul oriunde pe ecran</div></div>
+    <div class="tut-step"><div class="tut-icon">⬆️</div><div class="tut-text"><b>Salt și zbor:</b> ↑ sari · ✈ pornește zborul (sau două atingeri rapide pe ↑) · ⇩ cobori</div></div>
+    <div class="tut-step"><div class="tut-icon">🧱</div><div class="tut-text"><b>Plasezi:</b> o atingere scurtă pe locul dorit (PC: clic dreapta sau tasta Q) · <b>Distrugi:</b> ții apăsat pe bloc (PC: clic stânga ținut)</div></div>
+    <div class="tut-step"><div class="tut-icon">🎒</div><div class="tut-text"><b>Blocuri:</b> bara de jos; butonul ••• le arată pe toate</div></div>
+    <div class="tut-step"><div class="tut-icon">☰</div><div class="tut-text"><b>Restul:</b> butonul mic ☰ din dreapta sus arată harta, misiunile, salvarea și pauza</div></div>
+    <button id="tutorial-close">Începe construcția ☩</button>
+  </div>
+</div>
+
+<div id="ambient-orb" title="Sunete ambientale">🔉</div>
+
+<button id="missions-btn" title="Misiuni (N)">
+  <span>✦</span>
+  <span id="missions-badge"></span>
+</button>
+
+<div id="missions-panel">
+  <div id="missions-title">✦ Misiunile Credinței ✦</div>
+  <div id="missions-subtitle">Construiește în duhul tradiției</div>
+  <div id="missions-progress-bar"><div id="missions-progress-fill" style="width:0%"></div></div>
+  <div id="missions-list"></div>
+  <button id="missions-close">✕ Închide</button>
+</div>
+
+<div id="ending-overlay">
+  <section id="ending-panel" role="dialog" aria-modal="true" aria-labelledby="ending-title">
+    <div id="ending-mark">☩</div>
+    <div id="ending-eyebrow">Pelerinaj încheiat</div>
+    <h2 id="ending-title">Sanctuarul Păcii</h2>
+    <p id="ending-copy">Ai încheiat drumul și ai ridicat un loc al păcii în <span id="ending-world"></span>. Lumea rămâne deschisă pentru construcțiile tale.</p>
+    <div id="ending-stats"></div>
+    <button id="ending-close">Continuă să construiești</button>
+  </section>
+</div>
+
+
+<script src="boot.js?v=258"></script>
+</body>
+</html>
