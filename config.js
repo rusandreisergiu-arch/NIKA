@@ -7,7 +7,7 @@ window.IMPREUNA_CONFIG = {
   // Versiune fara server: datele sunt in /data. Daca vrei ca orarul sa fie editat de altii, pune aici linkul CSV publicat din Google Sheet (foaia „Liturghii”); gol = se foloseste data/liturghii.json
   sheetLiturgii: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSrUrHER50yiKFnKtD5FATJAgm1BSeSbKiMJk81SIOTdzBh091u1UaAOJxQB73JfKq8KPKKL2RiXkJB/pub?gid=571153333&single=true&output=csv",
   // Anunturi si nota de pe Acasa, tot din Google Sheet (foile „Anunturi” si „Program”, publicate ca CSV, la fel ca la Liturghii). Gol = se folosesc data/anunturi.json si data/program_liturgic.json
-  sheetAnunturi: "",
+  sheetAnunturi: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSrUrHER50yiKFnKtD5FATJAgm1BSeSbKiMJk81SIOTdzBh091u1UaAOJxQB73JfKq8KPKKL2RiXkJB/pub?gid=330816208&single=true&output=csv",
   sheetProgram: "",
   // Link pentru „Semnaleaza o schimbare de program” (de obicei un formular Google); gol = butonul nu apare
   schimbareUrl: "",
