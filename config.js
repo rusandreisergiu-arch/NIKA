@@ -10,9 +10,9 @@ window.IMPREUNA_CONFIG = {
   sheetAnunturi: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSrUrHER50yiKFnKtD5FATJAgm1BSeSbKiMJk81SIOTdzBh091u1UaAOJxQB73JfKq8KPKKL2RiXkJB/pub?gid=330816208&single=true&output=csv",
   sheetProgram: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSrUrHER50yiKFnKtD5FATJAgm1BSeSbKiMJk81SIOTdzBh091u1UaAOJxQB73JfKq8KPKKL2RiXkJB/pub?gid=1483244415&single=true&output=csv",
   // Link pentru „Semnaleaza o schimbare de program” (de obicei un formular Google); gol = butonul nu apare
-  schimbareUrl: "",
+  schimbareUrl: "https://chat.whatsapp.com/G8k925oYf1Y5DBX6nXjmwz",
   // Contact pe WhatsApp (lasa gol ce nu ai): canal = anunturi, grup = discutii si rugaciuni, numar = probleme cu aplicatia (cu prefix de tara, fara +, ex. 40712345678)
-  whatsapp: { canal: "", grup: "", numar: "" },
+  whatsapp: { canal: "", grup: "https://chat.whatsapp.com/G8k925oYf1Y5DBX6nXjmwz", numar: "" },
   mapsKey: "",
   intro3d: true,   // false = fara orasul rotitor la pornire (bisericile raman 3D)
   siteUrl: "https://jhs.cunoasteticredinta.ro/",   // adresa site-ului (linkul de invitatie si de resetare a parolei)
